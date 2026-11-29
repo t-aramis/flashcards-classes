@@ -1584,6 +1584,7 @@ body.focus .pkd,body.lock .pkd{display:none}
 .mvt{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mvm{max-width:480px;max-height:88vh;overflow:auto}
 .mvl{max-height:min(38vh,320px);overflow:auto;border:1px solid var(--bd);border-radius:12px;padding:4px}
+.cog{display:flex;align-items:center;gap:7px;position:sticky;top:-4px;z-index:1;background:var(--sf);padding:6px 0 2px;margin:6px 8px 0}.cog:before{content:'';width:9px;height:9px;border-radius:3px;background:var(--bc);flex:none}.cog span{margin-left:auto;font-weight:600;letter-spacing:0;color:var(--mt)}
 .mvh{margin:8px 8px 2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mt)}
 .mvu{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--tx);font:600 15px/1.25 var(--fb);text-align:left;cursor:pointer;min-height:44px}
 .mvu span{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
@@ -1657,6 +1658,23 @@ body.focus .pkd,body.lock .pkd{display:none}
 .ccroot.ctm .skc,.ccroot.ctm .cch{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
 .ccroot.ctm .skc .mbx{pointer-events:none}
 .ccroot.ctm .cch{padding-bottom:9px}
+.ccf{cursor:pointer;-webkit-user-select:none;user-select:none}
+.ccf .cct{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;color:inherit;overflow-wrap:anywhere}
+.ccf .cct:focus-visible{outline:2px solid var(--tx);outline-offset:3px;border-radius:6px}
+.ccv{flex:none;display:inline-flex;color:var(--mt);transition:transform .18s}.ccv.op{transform:rotate(90deg)}
+.ccg.cclosed .cch{margin-top:10px}
+.ccsel{margin:14px 0 4px;padding:14px 12px 6px;border-color:var(--bd);background:var(--sf);box-shadow:none}
+.ccsel h3{margin:0;font:700 17px/1.2 var(--fd)}.ccsel>.mt{margin:3px 0 0;font-size:13px}
+.ccsel .cdk.ccs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:12px -4px 6px;padding:2px 4px 10px;justify-items:unset;align-items:flex-start}
+.ccsel .cdk.ccs .skc{flex:0 0 132px;width:132px;scroll-snap-align:start}
+.ccap{font-size:12.5px;color:var(--mt);margin:0;text-align:center}.ccap.w{color:var(--tx);font-weight:650}
+@media (min-width:760px){.ccsel .cdk.ccs{justify-content:space-between;overflow-x:visible}.ccsel .cdk.ccs .skc{flex:1 1 0;min-width:0;max-width:170px;width:auto}}
+.cdk .mbc.c1.cc{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:4px 5px 3px;overflow:hidden}
+.cok{display:block;min-height:13px;font:400 10.5px/13px var(--fb);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cot{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;font:650 14.5px/1.25 var(--fd);color:var(--tx);overflow-wrap:normal;hyphens:manual}
+.cot.brk{overflow-wrap:anywhere}
+.cotx{display:block;width:100%;text-align:center}
+.cos{display:flex;justify-content:center;align-items:baseline;gap:4px;font:400 10.5px/13px var(--fb);color:var(--mt);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ccgp{margin-left:auto;display:inline-flex;color:var(--mt)}.ccgp svg{width:20px;height:20px}
 :root,[data-th]{--cl:51%}
 [data-md="dark"],[data-md="dark"] [data-th]{--cl:80%}
@@ -1666,7 +1684,7 @@ body.focus .pkd,body.lock .pkd{display:none}
 .cch .ibs{margin-left:auto;flex:none}
 .cch+.cdk{margin-top:14px}
 .cce{margin:12px 2px 0}
-.ccp{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 2px}
+.ccp{display:grid;grid-template-columns:repeat(6,36px);justify-content:space-between;gap:12px 6px;margin:6px 0 2px}
 .ccp label{position:relative;display:block;width:36px;height:36px;cursor:pointer}
 .ccp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .ccp span{display:block;width:100%;height:100%;border-radius:50%;background:var(--sw);border:2px solid transparent;box-shadow:inset 0 0 0 3px var(--sf)}
@@ -1682,7 +1700,7 @@ body.focus .pkd,body.lock .pkd{display:none}
 <main id="app"></main><div id="sy"></div><datalist id="fl"></datalist><div id="toast" role="status"></div>
 <nav class="tabs" aria-label="Navigation principale"><button data-t="rev"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="nv-a" x="3" y="7" width="13" height="14" rx="2.5"/><path class="nv-b" d="M7.5 3.5H18a3 3 0 0 1 3 3V17"/></svg><span>Réviser</span></button><button data-t="list"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="nv-f" d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg><span>Mes cartes</span></button><button data-t="new"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="nv-c" cx="12" cy="12" r="9"/><path class="nv-p" d="M12 8v8M8 12h8"/></svg><span>Créer</span></button><button data-t="stats"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="nv-s" style="--d:0s" d="M5 20v-6"/><path class="nv-s" style="--d:.09s" d="M11 20V5"/><path class="nv-s" style="--d:.18s" d="M17 20v-9"/><path d="M3 20h18"/></svg><span>Stats</span></button></nav>
 <script src="config.js"></script>
-<script>window.CG_VERSION="6.9.2";
+<script>window.CG_VERSION="6.12.0";
 /* Culture G · Classes — amorçage : connexion, stockage par compte, liaison avec la base en ligne.
    Ce script s'exécute avant l'application. Il fournit à l'application V3, inchangée par ailleurs :
      · KV      : remplace localStorage (mémoire + IndexedDB, une base par compte) ;
@@ -2543,16 +2561,52 @@ function endTest(){Q=null;tab='list';nav()}
 const MODES=[['rv','Révision'],['rand','Aléatoire']],QNS=[5,10,20,50,100];
 const fixW=s=>String(s).replace(new RegExp('\\b([Dd])os'+'sier','g'),(m,a)=>(a=='D'?'C':'c')+'hapitre');
 const GREET={
- m:['Bonjour',['Un café et quelques <em>questions</em> ?','Le cerveau est frais : <em>profitons-en</em>.','Une petite séance pour bien <em>commencer</em> la journée ?','Quelques cartes avant de <em>filer</em> ?']],
- d:['Bonjour',['Une pause <em>culture</em> avant de déjeuner ?','Dix minutes pour <em>apprendre</em> entre deux choses ?','Le temps d’un café, quelques <em>cartes</em> ?']],
- a:['Bon après-midi',['Un petit <em>creux</em> ? Nourris plutôt ta mémoire.','La pause de l’après-midi, version <em>culture G</em>.','Quelques questions pour <em>relancer</em> la machine ?']],
- e:['Bonsoir',['Une séance pour <em>apprendre</em> un peu plus ?','On termine la journée en <em>beauté</em> ?','Le moment idéal pour <em>réviser</em> au calme.','Un peu de culture avant le <em>dîner</em> ?']],
- n:['Bonne nuit',['Encore debout ? Quelques <em>cartes</em> avant de dormir.','Une dernière séance, et au <em>lit</em> !','La nuit porte <em>conseil</em>… et aide à retenir.']]};
+ m:['Bonjour',['Un café et quelques <em>questions</em> ?','Le cerveau est frais : <em>profitons-en</em>.','Une petite séance pour bien <em>commencer</em> la journée ?','Quelques cartes avant de <em>filer</em> ?','Le café est prêt ? Les <em>cartes</em> aussi.','Un bon petit-déjeuner, puis une <em>séance</em> ?','Le matin, la mémoire est au <em>meilleur</em> de sa forme.','Une séance <em>express</em> avant de se lancer dans la journée ?']],
+ d:['Bonjour',['Dix minutes pour <em>apprendre</em> entre deux choses ?','Le temps d’un café, quelques <em>cartes</em> ?','Un sandwich et trois <em>cartes</em> ?','Midi : le moment idéal pour une petite <em>pause</em> utile.','Avant de passer à table, une séance <em>éclair</em> ?','Une pause <em>méritée</em>… et quelques cartes pour la remplir.']],
+ a:['Bon après-midi',['Un petit <em>creux</em> ? Nourris plutôt ta mémoire.','Quelques questions pour <em>relancer</em> la machine ?','Le coup de <em>mou</em> de l’après-midi ? Les cartes réveillent.','Un <em>goûter</em>, et une séance avec ?','L’après-midi file : une séance avant que la journée ne s’<em>enfuie</em> ?','Un petit <em>effort</em> maintenant, et le reste de la journée est tranquille.']],
+ e:['Bonsoir',['Une séance pour <em>apprendre</em> un peu plus ?','On termine la journée en <em>beauté</em> ?','Le moment idéal pour <em>réviser</em> au calme.','Dix minutes de révision, et la <em>soirée</em> est à toi.','Avant de se poser devant un <em>film</em> ?','Un moment rien que pour <em>toi</em>, avant la fin de la journée.','Les devoirs sont faits ? Une séance <em>bonus</em> !']],
+ n:['Bonne nuit',['Encore debout ? Quelques <em>cartes</em> avant de dormir.','Une dernière séance, et au <em>lit</em> !','La nuit porte <em>conseil</em>… et aide à retenir.','Il se fait tard : une séance <em>douce</em> ?','Dernières cartes avant de fermer les <em>yeux</em> ?','Le <em>sommeil</em> consolide ce que tu viens d’apprendre.','La lune est haute : une dernière <em>carte</em> ?']]};
+const GSEA={
+ p:['Le printemps fait <em>germer</em> les idées.','Tout <em>refleurit</em> : et si ta mémoire aussi ?','Une séance au soleil de <em>printemps</em> ?','Les bourgeons sortent, les <em>souvenirs</em> aussi.','Fenêtre ouverte, cartes à la <em>main</em> : le printemps, quoi.'],
+ e:['Un peu de <em>fraîcheur</em> pour la mémoire ?','Les vacances n’empêchent pas quelques <em>cartes</em>.','À l’ombre, une petite séance <em>tranquille</em> ?','Il fait chaud : une séance <em>légère</em>, sans se presser.','L’été, on révise à son <em>rythme</em>.'],
+ a:['Les feuilles <em>tombent</em>, les connaissances restent.','Un thé, un plaid et quelques <em>cartes</em> ?','Le temps gris est fait pour les séances <em>au chaud</em>.','L’automne, la saison idéale pour se remettre à <em>apprendre</em>.','Les jours raccourcissent, la <em>routine</em> s’installe.'],
+ h:['Il fait froid dehors : parfait pour une séance au <em>chaud</em>.','Sous le plaid, quelques <em>cartes</em> ?','La nuit tombe tôt : les révisions ont tout leur <em>temps</em>.','Un chocolat chaud et une <em>séance</em> ?','L’hiver, on reste au <em>chaud</em> et on apprend.']};
+const GDOW={
+ 1:['Nouvelle semaine, nouvelles <em>cartes</em> !','Lundi : on démarre la semaine du bon <em>pied</em> ?','Un lundi bien commencé, c’est quelques <em>révisions</em>.'],
+ 3:['Milieu de semaine : le moment de faire le <em>point</em>.','Mercredi : le bon moment pour <em>rattraper</em> ce qui a glissé.'],
+ 5:['Vendredi : une dernière séance avant le <em>week-end</em> ?','Le week-end approche : finissons la semaine en <em>beauté</em>.','Encore un petit effort, le <em>week-end</em> arrive !'],
+ 6:['Samedi : le temps d’une séance sans se <em>presser</em>.','Un samedi sans <em>pression</em> : une séance à ton rythme ?'],
+ 0:['Dimanche : on prépare la <em>semaine</em> avec quelques cartes ?','Un dimanche au <em>calme</em>, une petite séance ?']};
+const GAVENT=['Plus que §J avant <em>Noël</em> : une carte par jour ?','Le calendrier de l’Avent a ses <em>chocolats</em>, ta mémoire a ses cartes.','Décembre : les <em>lumières</em> brillent, les révisions aussi.'];
+const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);return new Date(y,Math.floor((h+l-7*m+114)/31)-1,(h+l-7*m+114)%31+1)};
+const GSPEC=[
+ [(m,d)=>m==1&&d==1,'Bonne année',['Un nouveau chapitre commence : on le démarre avec une <em>carte</em> ?','Nouvelle année, nouvelle <em>mémoire</em> : on s’y met ?','Premier jour de l’année : un premier <em>pas</em> vers de nouveaux savoirs ?']],
+ [(m,d)=>m==1&&d==6,'',['Pas besoin de <em>fève</em> pour être le roi des révisions.','Une part de <em>galette</em> et quelques cartes ?','Épiphanie : qui sera le roi ou la reine des <em>cartes</em> ?']],
+ [(m,d)=>m==2&&d==2,'',['Une <em>crêpe</em> dans une main, une carte dans l’autre ?','À la Chandeleur, on retourne les <em>crêpes</em>… et les cartes !']],
+ [(m,d)=>m==2&&d==14,'Joyeuse Saint-Valentin',['Un peu d’amour pour tes <em>révisions</em> ?','Un rendez-vous avec tes <em>cartes</em> ?','Pas besoin d’être deux pour passer un bon <em>moment</em>.']],
+ [(m,d)=>m==2&&d==29,'',['Un jour qui n’arrive que tous les <em>quatre ans</em> : on en profite !','29 février : un jour <em>bonus</em> pour apprendre.']],
+ [(m,d)=>m==3&&d==14,'',['3,14… et si on faisait une <em>séance</em> ?','Jour de <em>Pi</em> : beaucoup de décimales, et quelques cartes à retenir.']],
+ [(m,d)=>m==4&&d==1,'',['Poisson d’avril : pas de piège, juste des <em>cartes</em> !','Premier avril : méfie-toi des <em>blagues</em>, pas des révisions.']],
+ [(m,d,n)=>{const e=easter(n.getFullYear());return dkey(n)==dkey(e)||dkey(n)==dkey(new Date(e.getFullYear(),e.getMonth(),e.getDate()+1))},'Joyeuses Pâques',['Après la chasse aux <em>œufs</em>, la chasse aux bonnes réponses.','Un peu de <em>chocolat</em>, un peu de révisions ?','Les cloches sont passées : et si on <em>chassait</em> quelques cartes ?']],
+ [(m,d)=>m==4&&d==23,'',['Journée mondiale du <em>livre</em> : et si on apprenait quelque chose de nouveau ?','Aujourd’hui, on fête les <em>livres</em> et tout ce qu’on en retient.']],
+ [(m,d)=>m==5&&d==1,'Bon 1er mai',['Un brin de <em>muguet</em> et quelques cartes ?','Jour férié : une petite séance <em>tranquille</em>, sans se presser.']],
+ [(m,d)=>m==6&&d==21,'',['Le jour le plus <em>long</em> de l’année : largement le temps pour une séance !','Premier jour de l’<em>été</em>, et fête de la musique : on retient aussi les airs ?']],
+ [(m,d)=>m==7&&d==14,'Bonne fête nationale',['Jour de <em>fête</em> ! Une séance avant le feu d’artifice ?','Pendant que ça défile, quelques <em>cartes</em> en douce ?']],
+ [(m,d)=>m==9&&d>=1&&d<=5,'Bonne rentrée',['C’est la <em>rentrée</em> : de nouvelles cartes à apprivoiser ?','Cartable <em>prêt</em> ? Les premières cartes t’attendent.','Une rentrée tout en <em>douceur</em>, avec quelques cartes ?']],
+ [(m,d)=>m==10&&d==5,'',['Journée mondiale des <em>enseignants</em> : merci à celles et ceux qui transmettent !','Aujourd’hui, un grand <em>merci</em> à celles et ceux qui font apprendre.']],
+ [(m,d)=>m==10&&d==31,'Joyeux Halloween',['Ce sont les <em>oublis</em> qui font peur, pas les révisions.','Attention aux <em>fantômes</em> de l’oubli !','Une séance <em>ensorcelante</em> avant les bonbons ?']],
+ [(m,d)=>m==12&&d==24,'Bonne veille de Noël',['Une petite séance avant les <em>cadeaux</em> ?','Veille de Noël : une dernière séance avant la <em>magie</em> ?','Ce soir, le <em>sapin</em> brille : et si ta mémoire aussi ?']],
+ [(m,d)=>m==12&&d==25,'Joyeux Noël',['Ton plus beau <em>cadeau</em> : ce que tu apprends.','Entre deux <em>papillotes</em>, quelques cartes ?','Une pause au pied du <em>sapin</em> ?']],
+ [(m,d)=>m==12&&d==31,'Bon réveillon',['Une dernière séance pour <em>finir</em> l’année en beauté ?','Dernier jour de l’année : un dernier <em>bilan</em> de tout ce que tu as appris ?','Tu en as retenu, des <em>choses</em>, cette année : une dernière pour la route ?']]];
 const hsh=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
-function greet(md){const h=new Date().getHours(),k=h>=5&&h<11?'m':h<14&&h>=11?'d':h>=14&&h<18?'a':h>=18&&h<22?'e':'n',[hi,L]=GREET[k],sk=streakN();
- let t=L[hsh(dkey(Date.now())+k+PF.cur)%L.length];
- if(md&&md.all)t=['Parcours du jour <em>bouclé</em> : bravo !','Tout est fait pour aujourd’hui. <em>Chapeau</em>.'][hsh(dkey(Date.now()))%2];
- else if(sk>=3&&hsh(dkey(Date.now())+'s')%3==0)t=`${sk} jours d’affilée : on garde la <em>cadence</em> ?`;
+/* Phrase d'accroche : jour particulier > série de jours > mélange (moment de la journée + saison + jour de la semaine + Avent). La phrase reste la même pendant un moment de la journée. */
+function greet(){const G=window.CGSIM_G||{},n=G.d!=null?new Date(G.d):new Date(),h=G.h!=null?G.h:n.getHours(),v=G.v||0,k=h>=5&&h<11?'m':h<14&&h>=11?'d':h>=14&&h<18?'a':h>=18&&h<22?'e':'n',dk=dkey(n),m=n.getMonth()+1,d=n.getDate(),md=m*100+d;
+ let[hi,L]=GREET[k];const sp=GSPEC.find(x=>x[0](m,d,n));
+ if(sp)return[sp[1]||hi,sp[2][hsh(dk+'x'+PF.cur+v)%sp[2].length]];
+ const pool=[...L,...GSEA[md>=1221||md<320?'h':md<621?'p':md<923?'e':'a'],...(GDOW[n.getDay()]||[])];
+ if(m==12&&d<24){const J=25-d;pool.push(...GAVENT.map(x=>x.replace('§J',J+' jour'+(J>1?'s':''))))}
+ let t=pool[hsh(dk+k+PF.cur+v)%pool.length];const sk=G.d!=null||v?0:streakN();
+ if(sk>=3&&hsh(dk+'s')%3==0)t=`${sk} jours d’affilée : on garde la <em>cadence</em> ?`;
  return[hi,t]}
 const MK={err:['Erreurs','var(--warn)'],new:['Nouvelle unité','var(--new)'],rev:['Révision','var(--ac)'],rand:['Aléatoire','var(--rand)'],col:['Collection','var(--ci)']};
 const MREF=/^(p\d+):(.+)$/,mref=(r,dp)=>{const m=MREF.exec(r);return m?[m[1],m[2]]:[dp,r]};
@@ -2654,7 +2708,7 @@ function home(){if(!(Q&&Q.list))document.body.classList.remove('focus');if(Q&&Q.
   clSel=(()=>{const C=catAll();if(!C.length)return clSrt(CLP).map(clOpt).join('');const g=C.map(c=>[c.n,CLP.filter(x=>x.g==c.id)]).concat([['Sans catégorie',CLP.filter(x=>!x.g||!C.some(c=>c.id==x.g))]]).filter(([n,a])=>a.length);return g.map(([n,a])=>`<optgroup label="${esc(n)}">${clSrt(a).map(clOpt).join('')}</optgroup>`).join('')})(),
   clBody=CLP.length?`<label class="l">Collection</label><select id="lcl" aria-label="Collection">${clSel}</select><span class="mpn">${CLC?CLC.q.length:0} carte${CLC&&CLC.q.length>1?'s':''} déjà vue${CLC&&CLC.q.length>1?'s':''} · les cartes nouvelles ou ignorées sont laissées de côté.</span>`:'<span class="mpn">Aucune collection disponible : il en faut une avec au moins '+COLMIN+' cartes déjà vues (ni nouvelles, ni ignorées).</span>',
   raBody=`${subs().length&&stud.length?`<label class="l">Dans</label><select id="lra"><option value="">Toutes les unités</option>${selOpts(stud,LRA)}</select>`:''}<label class="l">Nombre de cartes</label><div class="row" style="gap:6px;flex-wrap:wrap">${QNS.map(x=>`<button class="sm ${x==QN?'pri':''}" data-n="${x}">${x}</button>`).join('')}<input type="number" id="qc" min="1" max="999" placeholder="Autre" value="${QNS.includes(QN)?'':QN}" style="width:84px"></div><span class="mpn">${raPool.length} carte${raPool.length>1?'s':''} disponible${raPool.length>1?'s':''} · tirées dans le désordre, les plus faibles étant privilégiées.</span>`;
- const HK=gAll()?'all':PID,MN=menuBuild(HK),GR=greet(MN&&{all:MN.items.length&&MN.items.every(x=>x.sc!=null)}),act=HK=='all'?subsOf().flatMap(p=>withPack(p,()=>ST.cards.filter(c=>!isIg(c)))):ST.cards.filter(c=>!isIg(c)),nRv=act.filter(c=>c.lr<.8).length,nNw=act.filter(c=>c.s==null).length,mas=act.length?Math.round(act.reduce((a,c)=>a+(c.s||0),0)/act.length*100):0,hr=new Date().getHours(),pfn=PF.list.find(p=>p.id==PF.cur).name;
+ const HK=gAll()?'all':PID,MN=menuBuild(HK),GR=greet(),act=HK=='all'?subsOf().flatMap(p=>withPack(p,()=>ST.cards.filter(c=>!isIg(c)))):ST.cards.filter(c=>!isIg(c)),nRv=act.filter(c=>c.lr<.8).length,nNw=act.filter(c=>c.s==null).length,mas=act.length?Math.round(act.reduce((a,c)=>a+(c.s||0),0)/act.length*100):0,hr=new Date().getHours(),pfn=PF.list.find(p=>p.id==PF.cur).name;
  app.innerHTML=`${welcome()}<section class="hero${HA?' in':''}"><p class="eyebrow"><span>${GR[0]}${pfn&&pfn!='Moi'?', '+esc(pfn):''}</span></p><h1>${GR[1]}</h1></section>
  ${menuHtml(MN,HK)}<div class="sldiv" aria-hidden="true"></div><h3 class="sec sl1">Séance libre</h3>${HK=='all'?`<label class="slp"><span>Dans le paquet</span><select id="slp" aria-label="Paquet de la séance libre">${subsOf().map(p=>`<option value="${p}" ${p==PID?'selected':''}>${esc(pkName(p))}</option>`).join('')}</select></label>`:''}
  <div class="slwrap"><div class="slrow">${[['rv','Révision','var(--ac)','v1'],['rand','Aléatoire','var(--rand)','v3'],['col','Collections','var(--ci)','v2']].map(([k,t,c,v])=>`<div class="slcol"><div class="mbx ${v} s-cur" role="button" tabindex="0" data-sl="${k}" aria-expanded="${SLO==k}" aria-controls="sp-${k}" aria-label="${t}" style="--bc:${c}"><span class="mbc c4"></span><span class="mbc c3"></span><span class="mbc c2"></span><span class="mbc c1"></span></div><b class="slt" data-sl="${k}">${t}</b></div>`).join('')}</div>
@@ -2897,7 +2951,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
    synchronisé avec le document « meta » (fusion collection par collection, la plus récente l'emporte). */
 ICO.plus='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>';
 ICO.col='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="12" height="14" rx="2.5"/><path d="M4.5 7.5v10a3.5 3.5 0 0 0 3.5 3.5h9"/></svg>';
-var CTM=false,CSM=false,CSC=new Set(),CSF='',CST=0,COP=null,COLC=null,COLV=0,COLS=null,COLR=null,CSO='cat',CTF='all',CFO=false;const COLE=[];
+var CTM=false,CSM=false,CSC=new Set(),CSF='',CST=0,COP=null,COLC=null,COLV=0,COLS=null,COLR=null,CSO='cat',CTF='all',CFO=false,CCO=new Set();const COLE=[];
 function colIdx(){const r=ST&&ST.col;if(!r)return null;if(COLC&&COLS===ST&&COLR===r&&COLC.v===COLV)return COLC.m;const m=new Map();Object.keys(r).forEach(k=>{const v=r[k];if(!v||v.x||v.t)return;const g={id:k,ig:!!v.ig};(v.i||[]).forEach(id=>{const a=m.get(id);a?a.push(g):m.set(id,[g])})});COLC={m,v:COLV};COLS=ST;COLR=r;return m}
 function colIdxOf(id){const m=colIdx();return m&&m.get(id)||COLE}
 const colM=()=>ST.col||(ST.col={});
@@ -2908,9 +2962,11 @@ const colVis=c=>!(CG.s&&isLk(c));
 function colCards(k){const g=colGet(k);if(!g)return[];const M=new Map(ST.cards.map(c=>[c.id,c]));return g.i.map(id=>M.get(id)).filter(c=>c&&colVis(c))}
 const colOf=id=>colAll().filter(g=>g.i.includes(id));
 /* 6.4.0 : catégories de collections (stockées dans ST.col : {t:1,n,col,o,u,c}) ; une collection y est rattachée par g */
-const CATC=[{k:'teal',n:'Sarcelle',h:192,c:1},{k:'ink',n:'Encre',h:262,c:1.3},{k:'amethyst',n:'Améthyste',h:305,c:1.35},{k:'ember',n:'Braise',h:45,c:1.3},{k:'forest',n:'Forêt',h:148,c:1.2},{k:'graphite',n:'Graphite',h:85,c:.95},{k:'amour',n:'Cupidon',h:8,c:1.45},{k:'citrouille',n:'Citrouille',h:58,c:1.55},{k:'sapin',n:'Sapin',h:25,c:1.4}];
-const catT=k=>CATC.find(x=>x.k==k)||CATC[0];
-const catClr=k=>{const t=catT(k);return`oklch(var(--cl) calc(.115*${t.c}) ${t.h})`};
+const CATC=[{k:'vert',n:'Vert',h:145,c:1.15},{k:'sarcelle',n:'Sarcelle',h:175,c:1},{k:'azur',n:'Azur',h:205,c:1},{k:'bleu',n:'Bleu',h:235,c:1.15},{k:'indigo',n:'Indigo',h:266,c:1.3},{k:'violet',n:'Violet',h:296,c:1.3},{k:'fuchsia',n:'Fuchsia',h:326,c:1.3},{k:'rose',n:'Rose',h:355,c:1.3},{k:'rouge',n:'Rouge',h:25,c:1.35},{k:'orange',n:'Orange',h:52,c:1.35},{k:'jaune',n:'Jaune',h:80,c:1.25,l:6},{k:'lime',n:'Lime',h:112,c:1.2,l:4}];
+/* 6.12 : palette de 12 teintes régulières (30°), du froid au chaud ; elle contient le rose, le jaune et l'indigo de « Séance libre » ; anciennes clés conservées comme alias */
+const CATL={teal:'sarcelle',ink:'indigo',amethyst:'violet',ember:'orange',forest:'vert',graphite:'jaune',amour:'rose',citrouille:'orange',sapin:'rouge'};
+const catT=k=>CATC.find(x=>x.k==k)||CATC.find(x=>x.k==CATL[k])||CATC[1];
+const catClr=k=>{const t=catT(k);return`oklch(${t.l?`calc(var(--cl) + ${t.l}%)`:'var(--cl)'} calc(.115*${t.c}) ${t.h})`};
 const catRaw=([k,v])=>({id:k,n:v.n,col:v.col||'teal',o:v.o||0,u:v.u||0,c:v.c||0});
 const catAll=()=>Object.entries(colM()).filter(([k,v])=>v&&!v.x&&v.t).map(catRaw).sort((a,b)=>a.o-b.o||a.c-b.c||(a.id<b.id?-1:1));
 const catGet=k=>{const v=k&&colM()[k];return v&&!v.x&&v.t?catRaw([k,v]):null};
@@ -2921,7 +2977,7 @@ function colCat(k,g){const v=colM()[k];if(!v||v.x||v.t)return;if(g)v.g=g;else de
 const colColor=(g,i)=>{if(g.ig)return'var(--ign)';const c=catGet(g.g);return c?catClr(c.col):colCl(i)};
 const colCl=i=>['var(--new)','var(--ok)','var(--warn)','var(--rand)','var(--ac)','var(--retry)'][i%6];
 function colTouch(k){COLV++;const v=colM()[k];const n=Date.now();v.u=n;ST.ou=Math.max(n,(ST.ou||0)+1)}
-function colNew(n){n=String(n||'').replace(/\s+/g,' ').trim().slice(0,60);if(!n)return null;const ex=colAll().find(g=>g.n.toLowerCase()==n.toLowerCase());if(ex)return ex.id;COLV++;const now=Date.now(),id='k'+uid();colM()[id]={n,i:[],u:now,c:now};ST.ou=Math.max(now,(ST.ou||0)+1);return id}
+function colNew(n){n=String(n||'').replace(/\s+/g,' ').trim().slice(0,60);if(!n)return null;const ex=colAll().find(g=>g.n.toLowerCase()==n.toLowerCase());if(ex)return ex.id;COLV++;const now=Date.now(),id='k'+uid();colM()[id]={n,i:[],u:now,c:now,...(window.CODC&&window.CODC[n]&&catGet(window.CODC[n])?{g:window.CODC[n]}:{})};ST.ou=Math.max(now,(ST.ou||0)+1);return id}
 function colAdd(k,ids){const v=colM()[k];if(!v||v.x)return 0;const S=new Set(v.i);let n=0;ids.forEach(id=>{if(!S.has(id)){S.add(id);v.i.push(id);n++}});if(n)colTouch(k);return n}
 function colRem(k,ids){const v=colM()[k];if(!v||v.x)return 0;const R=new Set(ids),b=v.i.length;v.i=v.i.filter(x=>!R.has(x));if(v.i.length!=b)colTouch(k);return b-v.i.length}
 function colDel(k){if(!colM()[k])return;COLV++;if(LF=='@'+k)LF='';const n=Date.now();colM()[k]={x:1,u:n};ST.ou=Math.max(n,(ST.ou||0)+1)}
@@ -2937,23 +2993,27 @@ function colExp(ids){const o={};colAll().forEach(g=>{const i=g.i.filter(x=>ids.h
 function colImp(r){if(!r||typeof r!='object')return;const m=colM(),now=Date.now();Object.keys(r).forEach(k=>{const v=r[k];if(!v||typeof v!='object'||v.x||v.t)return;const i=Array.isArray(v.i)?v.i.filter(x=>typeof x=='string'):[];if(m[k]&&!m[k].x){colAdd(k,i)}else{m[k]={n:String(v.n||'Collection').slice(0,60),i:[...new Set(i)],u:now,c:+v.c||now,...(v.ig?{ig:1}:{})}}});COLV++;ST.ou=Math.max(now,(ST.ou||0)+1)}
 
 /* fenêtre de choix des collections : état de chaque ligne 0 (aucune carte), 1 (certaines), 2 (toutes) ; apply(ajouts, retraits, nomsNouveaux) */
-function coDlg(o){if(document.getElementById('cod'))return;const G=colAll().sort(colCmp),ini=new Map(G.map(g=>[g.id,o.state(g)])),cur=new Map(ini),NW=[];
+function coDlg(o){if(document.getElementById('cod'))return;const G=colAll().sort(colCmp),ini=new Map(G.map(g=>[g.id,o.state(g)])),cur=new Map(ini),NW=[],CA=catAll(),NWC={};let qs='';
  const m=document.createElement('div');m.className='md';m.id='cod';
  m.innerHTML=`<div class="mb cod" role="dialog" aria-modal="true" aria-labelledby="cot"><div class="mvt"><h2 id="cot" style="margin:0">${esc(o.title)}</h2><button class="ib ghost fmx" aria-label="Fermer">${ICO.x}</button></div>
- ${o.sub?`<p class="mt" style="margin:4px 0 10px">${o.sub}</p>`:''}<div class="mvl" id="col" style="max-height:min(36vh,300px)"></div>
- <div class="mvc"><label class="l" for="conew">Nouvelle collection</label><div class="row" style="margin:0"><input id="conew" placeholder="Par exemple : Ponts de Paris" maxlength="60" autocomplete="off" style="flex:1;min-width:0"><button id="conb" disabled>Ajouter</button></div></div>
+ ${o.sub?`<p class="mt" style="margin:4px 0 10px">${o.sub}</p>`:''}${G.length>6?'<input id="cosq" type="search" autocomplete="off" placeholder="Chercher une collection" aria-label="Chercher une collection" style="margin:0 0 8px">':''}<div class="mvl" id="col" style="max-height:min(42vh,360px)"></div><p class="mt" id="coct" style="margin:6px 2px 0;font-size:13px"></p>
+ <div class="mvc"><label class="l" for="conew">Nouvelle collection</label><div class="row" style="margin:0"><input id="conew" placeholder="Par exemple : Ponts de Paris" maxlength="60" autocomplete="off" style="flex:1;min-width:0"><button id="conb" disabled>Ajouter</button></div>${CA.length?`<select id="conewg" aria-label="Catégorie de la nouvelle collection" style="margin-top:8px"><option value="">Sans catégorie</option>${CA.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join('')}</select>`:''}</div>
  <div class="cobar"><button id="coc">Annuler</button><button class="pri" id="coo">Valider</button></div></div>`;
  document.body.appendChild(m);
- const L=m.querySelector('#col'),draw=()=>{const rows=[...G.map(g=>[g.id,g.n,g.i.length,false]),...NW.map(n=>['+'+n,n,0,true])].sort((a,b)=>String(a[1]).localeCompare(String(b[1]),'fr',{sensitivity:'base',numeric:true}));
-  L.innerHTML=rows.length?rows.map(([id,n,k,nw])=>`<label class="cop"><input type="checkbox" data-k="${esc(id)}"><span>${esc(n)}</span><small>${nw?'nouvelle':k+' carte'+(k>1?'s':'')}</small></label>`).join(''):'<p class="mt" style="margin:8px">Aucune collection pour l’instant : crée-en une ci-dessous.</p>';
-  L.querySelectorAll('input').forEach(b=>{const v=cur.get(b.dataset.k);b.checked=v==2;b.indeterminate=v==1;b.onchange=()=>{cur.set(b.dataset.k,b.checked?2:0);b.indeterminate=false}})};
+ const L=m.querySelector('#col'),ct=m.querySelector('#coct'),draw=()=>{const w=nz(qs).split(' ').filter(Boolean),
+  rows=[...G.map(g=>({id:g.id,n:g.n,k:g.i.length,nw:false,c:g.g&&catGet(g.g)?g.g:'',ig:g.ig})),...NW.map(n=>({id:'+'+n,n,k:0,nw:true,c:NWC[n]||'',ig:0}))].filter(r=>!w.length||w.every(x=>nz(r.n).includes(x))).sort((a,b)=>String(a.n).localeCompare(String(b.n),'fr',{sensitivity:'base',numeric:true})),
+  row=r=>`<label class="cop"><input type="checkbox" data-k="${esc(r.id)}"><span>${esc(r.n)}</span><small>${r.nw?'nouvelle':r.k+' carte'+(r.k>1?'s':'')+(r.ig?' · ignorée':'')}</small></label>`,
+  gr=CA.length?[...CA.map(c=>[c,rows.filter(r=>r.c==c.id)]),[null,rows.filter(r=>!r.c)]]:[[null,rows]];
+  L.innerHTML=rows.length?gr.filter(x=>x[1].length).map(([c,a])=>(CA.length?`<div class="mvh cog" style="--bc:${c?catClr(c.col):'var(--mt)'}">${c?esc(c.n):'Sans catégorie'}<span>${a.length}</span></div>`:'')+a.map(row).join('')).join(''):(w.length?'<p class="mt" style="margin:8px">Aucune collection ne correspond.</p>':'<p class="mt" style="margin:8px">Aucune collection pour l’instant : crée-en une ci-dessous.</p>');
+  const cnt=()=>{const v=[...cur.values()],a=v.filter(x=>x==2).length,p=v.filter(x=>x==1).length;ct.textContent=a||p?`${a} cochée${a>1?'s':''}${p?` · ${p} partielle${p>1?'s':''}`:''}`:'Aucune collection cochée'};
+  L.querySelectorAll('input').forEach(b=>{const v=cur.get(b.dataset.k);b.checked=v==2;b.indeterminate=v==1;b.onchange=()=>{cur.set(b.dataset.k,b.checked?2:0);b.indeterminate=false;cnt()}});cnt()};
  draw();
  const close=()=>m.remove(),nn=m.querySelector('#conew'),nb=m.querySelector('#conb');
- const add=()=>{const v=nn.value.replace(/\s+/g,' ').trim().slice(0,60);if(!v)return;const ex=G.find(g=>g.n.toLowerCase()==v.toLowerCase());if(ex)cur.set(ex.id,2);else if(!NW.some(x=>x.toLowerCase()==v.toLowerCase())){NW.push(v);cur.set('+'+v,2)}else cur.set('+'+NW.find(x=>x.toLowerCase()==v.toLowerCase()),2);nn.value='';nb.disabled=true;draw()};
- nn.oninput=()=>{nb.disabled=!nn.value.trim()};nb.onclick=add;nn.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();add()}};
+ const add=()=>{const v=nn.value.replace(/\s+/g,' ').trim().slice(0,60);if(!v)return;const ex=G.find(g=>g.n.toLowerCase()==v.toLowerCase());if(ex)cur.set(ex.id,2);else if(!NW.some(x=>x.toLowerCase()==v.toLowerCase())){NW.push(v);cur.set('+'+v,2);const sg=m.querySelector('#conewg');if(sg&&sg.value)NWC[v]=sg.value}else cur.set('+'+NW.find(x=>x.toLowerCase()==v.toLowerCase()),2);nn.value='';nb.disabled=true;draw()};
+ nn.oninput=()=>{nb.disabled=!nn.value.trim()};nb.onclick=add;{const sq=m.querySelector('#cosq');if(sq)sq.oninput=()=>{qs=sq.value;draw()}}nn.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();add()}};
  m.querySelector('.fmx').onclick=close;m.querySelector('#coc').onclick=close;m.onclick=e=>{if(e.target==m)close()};m.onkeydown=e=>{if(e.key=='Escape')close()};
- m.querySelector('#coo').onclick=()=>{if(nn.value.trim())add();const set=[],unset=[],nw=[];G.forEach(g=>{const a=ini.get(g.id),b=cur.get(g.id);if(a!=b){if(b==2)set.push(g.id);else if(b==0)unset.push(g.id)}});NW.forEach(n=>{if(cur.get('+'+n)==2)nw.push(n)});close();o.apply(set,unset,nw)};
- setTimeout(()=>{try{nn.focus({preventScroll:true})}catch(e){}},30)}
+ m.querySelector('#coo').onclick=()=>{if(nn.value.trim())add();const set=[],unset=[],nw=[];G.forEach(g=>{const a=ini.get(g.id),b=cur.get(g.id);if(a!=b){if(b==2)set.push(g.id);else if(b==0)unset.push(g.id)}});NW.forEach(n=>{if(cur.get('+'+n)==2)nw.push(n)});close();const cc={};nw.forEach(n=>{if(NWC[n])cc[n]=NWC[n]});window.CODC=cc;try{o.apply(set,unset,nw)}finally{window.CODC=null}};
+ setTimeout(()=>{try{(m.querySelector('#cosq')||nn).focus({preventScroll:true})}catch(e){}},30)}
 /* texte à saisir (nouvelle collection, renommer) */
 function coTxt(title,val,ok,cb,x){if(document.getElementById('cox'))return;const m=document.createElement('div');m.className='md';m.id='cox';
  m.innerHTML=`<div class="mb" role="dialog" aria-modal="true" aria-labelledby="coxt"><h2 id="coxt" style="margin-top:0">${esc(title)}</h2><input id="coxi" maxlength="60" autocomplete="off" placeholder="Par exemple : Villes du Royaume-Uni" value="${esc(val||'')}">${x||''}<div class="row" style="justify-content:flex-end"><button id="coxc">Annuler</button><button class="pri" id="coxo">${esc(ok)}</button></div></div>`;
@@ -2982,13 +3042,18 @@ function colList(){const A=colAll(),ix=new Map(A.map((g,i)=>[g.id,i])),q=SQ.trim
  if(!CTM)L=L.filter(x=>CTF=='new'?!x.S.seen:CTF=='rev'?x.S.rev:CTF=='mas'?(x.S.n&&x.S.m>=.995):CTF=='ign'?x.g.ig:true);
  const k={cat:(a,b)=>colCmp(a.g,b.g),az:(a,b)=>colCmp(a.g,b.g),za:(a,b)=>colCmp(b.g,a.g),new:(a,b)=>b.g.c-a.g.c,old:(a,b)=>a.g.c-b.g.c,most:(a,b)=>b.S.n-a.S.n||colCmp(a.g,b.g),least:(a,b)=>a.S.n-b.S.n||colCmp(a.g,b.g),best:(a,b)=>b.S.m-a.S.m||colCmp(a.g,b.g),worst:(a,b)=>a.S.m-b.S.m||colCmp(a.g,b.g)}[CSO]||((a,b)=>colCmp(a.g,b.g));
  return{all:A,L:L.sort(k)}}
+function colFit(){if(tab!='list'||LV!='k')return;app.querySelectorAll('.cot').forEach(t=>{const i=t.firstChild;if(!i)return;let f=14.5;t.style.fontSize=f+'px';t.classList.remove('brk');const over=()=>i.offsetHeight>t.clientHeight+.5||i.scrollWidth>t.clientWidth+.5;while(f>10&&over()){f-=.5;t.style.fontSize=f+'px'}if(over())t.classList.add('brk')});app.querySelectorAll('.cok').forEach(k=>{let f=10.5;k.style.fontSize=f+'px';while(f>8.5&&k.scrollWidth>k.clientWidth+.5){f-=.5;k.style.fontSize=f+'px'}})}
 function colView(){if(COP&&!colGet(COP))COP=null;const{all:A,L}=colList(),act=!CFO&&(CTF!='all'||CSO!='cat');
- const deck=x=>{const g=x.g,S=x.S;return`<div class="skc${g.ig?' cig':''}${CSM&&CSC.has(g.id)?' sel':''}" data-cid="${g.id}">${CSM?`<span class="cschk" aria-hidden="true">${ICO.check}</span>`:''}<div class="mbx co" role="button" tabindex="0" data-co="${g.id}" aria-haspopup="dialog" aria-label="${esc(g.n)} : ${S.n} carte${S.n>1?'s':''}${g.ig?' (ignorée)':''}${CSM&&CSC.has(g.id)?' (sélectionnée)':''}" style="--bc:${colColor(g,x.i)}"><span class="mbc c4"></span><span class="mbc c3"></span><span class="mbc c2"></span><span class="mbc c1"><b>${S.n}</b></span></div><div class="skl">${esc(g.n)}</div>${g.ig?'<div class="mt" style="font-size:12px;margin:0">ignorée</div>':''}</div>`};
- const C=catAll(),flt=!CTM&&!!(SQ.trim()||CTF!='all'),grid=a=>`<div class="cdk">${a.map(deck).join('')}</div>`,srt=a=>a.slice().sort((p,q)=>grpCmp(p.g,q.g)),
- hd=(c,n)=>`<div class="cch" style="--bc:${c?catClr(c.col):'var(--mt)'}"><span class="ccb" aria-hidden="true"></span><h3>${c?esc(c.n):'Sans catégorie'}</h3><span class="cnt">${n}</span>${c?(CTM?`<span class="ccgp" aria-hidden="true">${ICO.move}</span>`:`<button class="sm ibs ghost" data-cae="${c.id}" aria-label="Modifier la catégorie ${esc(c.n)}" title="Modifier la catégorie">${ICO.pen}</button>`):''}</div>`,
- sec=(id,h,a,em)=>`<section class="ccg" data-cat="${id}">${h}${a.length?grid(srt(a)):`<p class="mt cce">${em}</p>`}</section>`,
- body=()=>{if(CSO!='cat'&&!CTM)return grid(L);if(!C.length)return sec('','',L,'');const by=new Map(C.map(c=>[c.id,[]])),no=[];L.forEach(x=>{const c=catGet(x.g.g);c?by.get(c.id).push(x):no.push(x)});
-  return C.map(c=>{const a=by.get(c.id);if(flt&&!a.length)return'';return sec(c.id,hd(c,a.length),a,'Aucune collection dans cette catégorie.')}).join('')+(no.length||CTM?sec('',hd(null,no.length),no,'Glisse ici une collection pour la retirer de sa catégorie.'):'')};
+ const deck=x=>{const g=x.g,S=x.S,ct=catGet(g.g),pc=Math.round(S.m*100);return`<div class="skc${g.ig?' cig':''}${CSM&&CSC.has(g.id)?' sel':''}" data-cid="${g.id}">${CSM?`<span class="cschk" aria-hidden="true">${ICO.check}</span>`:''}<div class="mbx co" role="button" tabindex="0" data-co="${g.id}" aria-haspopup="dialog" aria-label="${esc(g.n)}${ct?', catégorie '+esc(ct.n):''} : ${S.n} carte${S.n>1?'s':''}, ${pc} % de réussite${g.ig?' (ignorée)':''}${CSM&&CSC.has(g.id)?' (sélectionnée)':''}" style="--bc:${colColor(g,x.i)}"><span class="mbc c4"></span><span class="mbc c3"></span><span class="mbc c2"></span><span class="mbc c1 cc"><span class="cok"${ct?` style="color:${catClr(ct.col)}"`:''}>${ct?esc(ct.n):''}</span><span class="cot"><span class="cotx">${esc(g.n)}</span></span><span class="cos"><span>${pc} %</span></span></span></div>${g.ig?'<div class="mt" style="font-size:12px;margin:0">ignorée</div>':''}</div>`};
+ const C=catAll(),flt=!CTM&&!!(SQ.trim()||CTF!='all'),opg=COP&&colGet(COP),isOpen=id=>!C.length||CTM||flt||CCO.has(id)||!!(opg&&(catGet(opg.g)?opg.g:'_')==id),grid=a=>`<div class="cdk">${a.map(deck).join('')}</div>`,srt=a=>a.slice().sort((p,q)=>grpCmp(p.g,q.g)),
+ hd=(c,n)=>{const id=c?c.id:'_',op=isOpen(id);return`<div class="cch${CTM?'':' ccf'}" ${CTM?'':`data-ccx="${id}" `}style="--bc:${c?catClr(c.col):'var(--mt)'}">${CTM?'':`<span class="ccv${op?' op':''}" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`}<span class="ccb" aria-hidden="true"></span><h3>${CTM?(c?esc(c.n):'Sans catégorie'):`<button type="button" class="cct" aria-expanded="${op}">${c?esc(c.n):'Sans catégorie'}</button>`}</h3><span class="cnt">${n}</span>${c?(CTM?`<span class="ccgp" aria-hidden="true">${ICO.move}</span>`:`<button class="sm ibs ghost" data-cae="${c.id}" aria-label="Modifier la catégorie ${esc(c.n)}" title="Modifier la catégorie">${ICO.pen}</button>`):''}</div>`},
+ sec=(id,h,a,em)=>{const op=isOpen(id||'_');return`<section class="ccg${op?'':' cclosed'}" data-cat="${id}">${h}${op?(a.length?grid(srt(a)):`<p class="mt cce">${em}</p>`):''}</section>`},
+ feat=()=>{if(CTM||CSM||flt||CSO!='cat'||(!C.length&&A.length<=5))return'';const P=A.map((g,i)=>({g,S:colStat(g),i})).filter(x=>!x.g.ig&&x.S.n);P.forEach(x=>{x.rc=x.S.cs.filter(c=>!c.ig&&c.s!=null&&c.lr<.8).length;x.t=x.rc?0:x.S.seen&&x.S.m<.995?1:x.S.seen?3:2});
+  const F=P.filter(x=>x.t<3).sort((a,b)=>a.t-b.t||(a.t==0?b.rc-a.rc||a.S.m-b.S.m:a.t==1?a.S.m-b.S.m:b.g.c-a.g.c)||colCmp(a.g,b.g)).slice(0,5);if(!F.length)return'';
+  const cap=x=>x.rc?`<div class="ccap w">${x.rc} à revoir</div>`:x.t==2?'<div class="ccap">Pas commencée</div>':`<div class="ccap">Maîtrise ${Math.round(x.S.m*100)} %</div>`;
+  return`<section class="card ccsel" aria-labelledby="ccsh"><h3 id="ccsh">À travailler en priorité</h3><div class="cdk ccs">${F.map(x=>deck(x).replace(/<\/div>$/,cap(x)+'</div>')).join('')}</div></section>`},
+ body=()=>{if(CSO!='cat'&&!CTM)return grid(L);if(!C.length)return feat()+sec('','',L,'');const by=new Map(C.map(c=>[c.id,[]])),no=[];L.forEach(x=>{const c=catGet(x.g.g);c?by.get(c.id).push(x):no.push(x)});
+  return feat()+C.map(c=>{const a=by.get(c.id);if(flt&&!a.length)return'';return sec(c.id,hd(c,a.length),a,'Aucune collection dans cette catégorie.')}).join('')+(no.length||CTM?sec('',hd(null,no.length),no,'Glisse ici une collection pour la retirer de sa catégorie.'):'')};
  app.innerHTML=`<div class="lhd lh1"><h2>Mes collections <span class="cnt">${A.length}</span></h2><span class="row" style="margin:0;gap:6px">${CTM?'':'<button class="sm" id="cng">+ Catégorie</button>'}${CTM?'':'<button class="sm pri" id="cnw">+ Nouvelle collection</button>'}</span></div><div class="ltb">${colSegHtml()}<div class="row" style="margin:0 0 0 auto">${CTM?'':`<button class="sm ibs ${SO?'pri':''}" id="vsr" title="Rechercher" aria-label="Rechercher" aria-pressed="${SO}">${ICO.search}</button><button class="sm ${CFO?'pri':''}" id="cfl">Filtrer${act?' (actif)':''}</button>`}${CSM?'':`<button class="sm ${CTM?'pri':''}" id="vt">${CTM?'Terminer':'Trier'}</button>`}${CTM?'':`<button class="sm ${CSM?'pri':''}" id="vs">${CSM?'Terminer la sélection':'Sélectionner'}</button>`}</div></div>
  ${SO&&!CTM?`<input id="sq" type="search" autocomplete="off" placeholder="Nom de la collection" value="${esc(SQ)}" style="margin:0 0 12px">`:''}
  ${CFO&&!CTM?`<div class="sel3 s2"><select id="cso" aria-label="Classement">${Object.entries(COSORT).map(([k,v])=>`<option value="${k}" ${k==CSO?'selected':''}>${v}</option>`).join('')}</select><select id="ctf" aria-label="Type">${[['all','Toutes les collections'],['new','Jamais révisées'],['rev','Avec des cartes à revoir'],['mas','Maîtrisées (100 %)'],...(CG.s?[]:[['ign','Collections ignorées uniquement']])].map(([k,v])=>`<option value="${k}" ${k==CTF?'selected':''}>${v}</option>`).join('')}</select></div><div style="height:12px"></div>`:''}
@@ -2999,6 +3064,7 @@ function colView(){if(COP&&!colGet(COP))COP=null;const{all:A,L}=colList(),act=!C
  app.querySelectorAll('.mbx.co').forEach(b=>{b.onclick=()=>go(b);b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go(b)}}});
  const mk=()=>{const C2=catAll();coTxt('Nouvelle collection','','Créer',(v,sv)=>{const id=colNew(v);if(id&&sv&&catGet(sv)&&!colGet(id).g)colCat(id,sv);save();COP=id;list()},C2.length?`<label class="l" for="coxg">Catégorie (facultatif)</label><select id="coxg"><option value="">Sans catégorie</option>${C2.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join('')}</select>`:'')};
  {const b=$('#cng');if(b)b.onclick=()=>catDlg(null)}
+ app.querySelectorAll('.cch[data-ccx]').forEach(h=>h.onclick=e=>{if(e.target.closest('[data-cae]'))return;const k=h.dataset.ccx,y=scrollY;CCO.has(k)?CCO.delete(k):CCO.add(k);list();scrollTo(0,y);const b=app.querySelector('.cch[data-ccx="'+k+'"] .cct');if(b)b.focus({preventScroll:true})});
  app.querySelectorAll('[data-cae]').forEach(b=>b.onclick=()=>catDlg(b.dataset.cae));
  {const b=$('#cnw');if(b)b.onclick=mk}{const b=$('#cnw2');if(b)b.onclick=mk}
  {const b=$('#cfl');if(b)b.onclick=()=>{CFO=!CFO;list()}}
@@ -3008,7 +3074,7 @@ function colView(){if(COP&&!colGet(COP))COP=null;const{all:A,L}=colList(),act=!C
  {const c=$('#cso');if(c)c.onchange=e=>{CSO=e.target.value;list()};const t=$('#ctf');if(t)t.onchange=e=>{CTF=e.target.value;list()}}
  {const b=$('#vsr');if(b)b.onclick=()=>{SO=!SO;if(!SO)SQ='';list();if(SO){const e=$('#sq');if(e)e.focus()}}}
  {const q=$('#sq');if(q){let comp=false;const go2=()=>{SQ=q.value;const p=q.selectionStart;list();const e=$('#sq');if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}};q.oninput=ev=>{if(comp||ev.isComposing)return;go2()};q.oncompositionstart=()=>{comp=true};q.oncompositionend=()=>{comp=false;go2()}}}
- colMenuBind()}
+ colMenuBind();colFit();if(document.fonts&&document.fonts.ready&&!window.CGFF){window.CGFF=1;document.fonts.ready.then(()=>colFit())}}
 function colWire(){$('#vf').onclick=()=>{navClear();CTM=false;CSM=false;CSC.clear();LV='f';list()};$('#vc').onclick=()=>{navClear();CTM=false;CSM=false;CSC.clear();LV='c';LF='';LP=0;list()}}
 /* fenêtre d'options d'une collection (même présentation que celle d'une unité) */
 function colMenu(){if(!COP)return'';const g=colGet(COP);if(!g)return'';const S=colStat(g),pc=Math.round(S.m*100),it=(k,i,l,x='')=>`<button class="fmi ${x}" data-iz="1" data-${k}="${g.id}">${ICO[i]}<span>${l}</span></button>`;
@@ -3080,7 +3146,7 @@ function crBind(){const root=app.querySelector('.crroot');if(!TM||LV!='c'||!root
   (D,el)=>{const t=el.closest('.qwrap.cw[data-cid]');if(!t||t==D.it.el||uOf(t.dataset.cid)!==uOf(D.it.id))return null;const r=t.getBoundingClientRect(),af=D.y>r.top+r.height/2;return{d:{ref:t.dataset.cid,after:af},css:`top:${af?r.bottom+4:r.top-5}px;left:${r.left}px;width:${r.width}px`}},
   crApply,{start:it=>{const u=uOf(it.id);root.querySelectorAll('.qwrap.cw[data-cid]').forEach(w=>{if(uOf(w.dataset.cid)!==u)w.classList.add('ctoff')})},stop:()=>root.querySelectorAll('.ctoff').forEach(w=>w.classList.remove('ctoff'))})}
 /* catégorie : créer / modifier (nom, couleur, ordre, suppression) */
-function catDlg(id,after){if(document.getElementById('cag'))return;const c=id?catGet(id):null;if(id&&!c)return;const used=new Set(catAll().map(x=>x.col));let sel=c?c.col:(CATC.find(t=>!used.has(t.k))||CATC[catAll().length%CATC.length]).k;
+function catDlg(id,after){if(document.getElementById('cag'))return;const c=id?catGet(id):null;if(id&&!c)return;const used=new Set(catAll().map(x=>catT(x.col).k)),SP=CATC.map((t,i)=>CATC[(i*5)%CATC.length]);let sel=c?catT(c.col).k:(SP.find(t=>!used.has(t.k))||SP[catAll().length%SP.length]).k;
  const m=document.createElement('div');m.className='md';m.id='cag';
  m.innerHTML=`<div class="mb" role="dialog" aria-modal="true" aria-labelledby="cagt"><h2 id="cagt" style="margin-top:0">${c?'Modifier la catégorie':'Nouvelle catégorie'}</h2>
  <label class="l" for="cagn" style="margin-top:0">Nom</label><input id="cagn" maxlength="40" autocomplete="off" placeholder="Par exemple : Géographie" value="${esc(c?c.n:'')}">
@@ -3485,7 +3551,7 @@ function saveCard(){const c=JSON.parse(JSON.stringify(D)),d=c.d,ok=o=>o.t.trim()
  if(c.t=='slider'){['min','max','step','ans','tol'].forEach(k=>d[k]=n(d[k])||0);d.step=d.step||1;if(d.min>=d.max||d.ans<d.min||d.ans>d.max)return bad('Échelle ou bonne valeur incohérente.')}
  if(GI!=null&&GEN){c.u=Date.now();c.cr=c.u;GEN.cards[GI]=c;GI=null;D=null;tab='gen';toast('Carte modifiée');return nav()}
  const NFU=c.f&&!folderSet().includes(c.f),NWU=fsOf(c).filter(u=>!folderSet().includes(u));c.u=Date.now();c.cr=c.cr||c.u;delete c.fl;delete ST.dead[c.id];const i=ST.cards.findIndex(x=>x.id==c.id);if(i>=0){Object.assign(c,{s:ST.cards[i].s,n:ST.cards[i].n,l:ST.cards[i].l});ST.cards[i]=c}else{c.s=null;c.n=0;ST.cards.push(c)}
- colSet(c.id,co);if(!save())return;toast('Carte enregistrée');if(i>=0){const nx=NXT&&ST.cards.find(x=>x.id==NXT);if(nx){D=JSON.parse(JSON.stringify(nx));scrollTo(0,0)}else{const bk=navTop('new');if(bk){NB.pop();navApply(bk)}else{D=null;tab='list'}}}else D=Object.assign(blank(c.t),{paths:PTH.paths,__co:Array.isArray(co)?co:undefined});NWU.forEach(u=>{if(PTH.chm[u])rangerQuiet(u,PTH.chm[u])});nav();if(NFU&&!PTH.chm[c.f])chapAsk(c.f)}
+ colSet(c.id,co);if(!save())return;toast('Carte enregistrée');if(i>=0){const nx=NXT&&ST.cards.find(x=>x.id==NXT);if(nx){D=JSON.parse(JSON.stringify(nx));scrollTo(0,0)}else{const bk=navTop('new');if(bk){NB.pop();navApply(bk)}else{D=null;tab='list'}}}else D=blank(c.t);NWU.forEach(u=>{if(PTH.chm[u])rangerQuiet(u,PTH.chm[u])});nav();if(i<0)scrollTo(0,0);if(NFU&&!PTH.chm[c.f])chapAsk(c.f)}
 /* ---------- Synchronisation ---------- */
 let PDN=false,PRN=false;
 const busyUI=()=>{const a=document.activeElement;return PDN||(a&&a!=document.body&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&(app.contains(a)||$('#pb').contains(a)))};
@@ -3979,7 +4045,7 @@ function mDesc(x,les){const w=String(x.why||''),n=(re)=>{const m=re.exec(w);retu
  if(x.k=='col')return x.sel?'Collection choisie':'Choisis une collection';if(x.k=='err')return'Erreurs à corriger';if(x.k=='rand')return'Tirage aléatoire';if(x.un)return'Unité bilan';
  if(x.k=='new')return les?'Une nouvelle leçon':'Nouvelles cartes';
  if(/priorit/i.test(w))return'À consolider en priorité';const j=n(/(\d+)\s*jours?/);if(j)return'Pas vue depuis '+j+' jour'+s(j);const a=n(/^(\d+)\s*cartes?\s+à\s+revoir/);if(a)return a+' carte'+s(a)+' à revoir';return'Pour consolider'}
-function menuHtml(m,key){key=key||PID;const MG=34;if(!m||!m.items.length)return'';const I=m.items,nx=I.findIndex(x=>x.sc==null),dn=I.filter(x=>x.sc!=null).length,all=nx<0,N=I.length;const dxo=j=>j>=N?0:Math.round(56*Math.sin((N-j)*Math.PI/2));
+function menuHtml(m,key){key=key||PID;const MG=34;if(!m||!m.items.length)return'';const I=m.items,nx=I.findIndex(x=>x.sc==null),dn=I.filter(x=>x.sc!=null).length,all=nx<0,N=I.length;const FR=!!window.CGSIM_FREE,dxo=j=>j>=N?0:Math.round(56*Math.sin((N-j)*Math.PI/2));
  const sc=I.filter(x=>x.sc>=0).map(x=>x.sc),avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):0;
  const T=I.map((x,i)=>{const done=x.sc!=null,cur=i==nx,dp=mDef(key,x),les=x.k=='new'&&!x.un&&mHasLes(x,dp),ik=x.k=='err'?'arrow':x.k=='rand'?'q':x.un?'crown':les?'book':'cards',kc=MK[x.k][1],st=done?'s-done':cur?'s-cur':'s-lock',lab=`Étape ${i+1} sur ${N} : ${x.t}`;
   const dx=dxo(i),sd=dx>0?'l':dx<0?'r':(((N-i)/2)%2?'l':'r'),
@@ -3990,10 +4056,10 @@ function menuHtml(m,key){key=key||PID;const MG=34;if(!m||!m.items.length)return'
   const sg=j=>I[j].un?'un':I[j].k,ss=i==0||sg(i-1)!=sg(i),nss=i<N-1&&sg(i+1)!=sg(i),nd=dxo(i+1),ee=i==N-1?144+MG:70+MG+144,gd=i==N-1?`M${dx} 70C${dx} ${70+(ee-70)*.5} ${nd} ${70+(ee-70)*.5} ${nd} ${ee}`:`M${dx} 70C${dx} 140 ${nd} ${ee-70} ${nd} ${ee}`,
    lk=`<svg class="mlnk" viewBox="-100 0 200 ${ee}" width="200" height="${ee}" aria-hidden="true"><path class="mlk" d="${gd}"/><path class="mls" pathLength="1" d="${gd}" style="stroke:var(--ac);stroke-dashoffset:${done?0:1}"/></svg>`;
   return{ss,f:'',l:lk,c:cap.replace('__BC__',bc),t:`<div class="mbx v${i%5} ${st}" role="button" tabindex="0" data-mt="${i}" data-kc="${kc}"${x.k=='col'&&!x.sel&&cur?` data-colpick="${i}" data-mk="${esc(key)}"`:''} aria-expanded="false" aria-controls="mp${i}" aria-label="${esc(lab)}${done?' (terminée)':cur?'':' (verrouillée)'}" style="--bc:${bc};--dx:${dx}px"><span class="mbc c4"></span><span class="mbc c3"></span><span class="mbc c2"></span><span class="mbc c1">${st=='s-lock'?mLk():''}</span></div>`,
-   p:`<div class="mpop" id="mp${i}" data-pi="${i}" hidden role="region" aria-label="${esc(x.t)}" style="--kc:${done?bc:cur?kc:'var(--ign)'};--ax:calc(50% + ${dx}px)"><b class="mpt">${x.k=='new'||x.k=='rev'||x.k=='col'?esc(x.t):x.t}</b><span class="mpd">${done?(x.sc<0?'Terminé':'Terminé · '+x.sc+' %'):cur?mDesc(x,les):'À débloquer après l’étape précédente'}</span><span class="mpn">${x.k=='col'&&!x.sel?`${(x.opts||[]).length} collection${(x.opts||[]).length>1?'s':''} au choix`:`${x.ids.length} carte${x.ids.length>1?'s':''}`}${key=='all'&&x.k!='col'?' · '+esc(mPk(x,key)):''}</span>${cur?`<button class="mpg" data-mi="${i}">${x.k=='col'&&!x.sel?'Choisir':'Commencer'}</button>`:done?(x.sc>=0?`<button class="mpg" data-mrp="${i}" data-mk="${esc(key)}">Rejouer</button>`:''):'<button class="mpg" disabled>Verrouillé</button>'}</div>`}});
+   p:`<div class="mpop" id="mp${i}" data-pi="${i}" hidden role="region" aria-label="${esc(x.t)}" style="--kc:${done?bc:cur?kc:'var(--ign)'};--ax:calc(50% + ${dx}px)"><b class="mpt">${x.k=='new'||x.k=='rev'||x.k=='col'?esc(x.t):x.t}</b><span class="mpd">${done?(x.sc<0?'Terminé':'Terminé · '+x.sc+' %'):cur?mDesc(x,les):FR?'Verrouillée en temps normal · accès libre en simulation':'À débloquer après l’étape précédente'}</span><span class="mpn">${x.k=='col'&&!x.sel?`${(x.opts||[]).length} collection${(x.opts||[]).length>1?'s':''} au choix`:`${x.ids.length} carte${x.ids.length>1?'s':''}`}${key=='all'&&x.k!='col'?' · '+esc(mPk(x,key)):''}</span>${cur?`<button class="mpg" data-mi="${i}">${x.k=='col'&&!x.sel?'Choisir':'Commencer'}</button>`:done?(x.sc>=0?`<button class="mpg" data-mrp="${i}" data-mk="${esc(key)}">Rejouer</button>`:''):FR?`<button class="mpg" data-mi="${i}">${x.k=='col'&&!x.sel?'Choisir':'Commencer'} (simulation)</button>`:'<button class="mpg" disabled>Verrouillé</button>'}</div>`}});
 const S2=I.filter(x=>x.sc!=null&&x.sc>=0),perf=all&&S2.length>0&&S2.every(x=>x.sc>=100),rc=+m.rc||0,amt=perf?100:50,rst=rc?'s-done':all?'s-cur':'s-lock',ri=N,rv=rc||amt;
  T.push({l:'',c:'',t:`<div class="mrt ${rst}" role="button" tabindex="0" data-mt="${ri}" data-kc="var(--gold)" aria-expanded="false" aria-controls="mp${ri}" aria-label="Récompense du parcours${rc?' (récupérée)':all?'':' (verrouillée)'}" style="--kc:${rst=='s-lock'?'var(--ign)':'var(--gold)'}"><span class="mrk">${rc?'Récupérée':'Récompense'}</span><b class="mrv">${rc||all?'+'+rv+' XP':'50 à 100 XP'}</b></div>`,
-  p:`<div class="mpop" id="mp${ri}" data-pi="${ri}" hidden role="region" aria-label="Récompense du parcours" style="--kc:${rst=='s-lock'?'var(--ign)':'var(--gold)'};--ax:50%"><b class="mpt">Récompense du parcours</b><span class="mpd">${rc?'Récupérée.':all?(perf?'Parcours terminé sans aucune erreur : bravo !':'Parcours terminé.'):'Termine toutes les étapes pour la débloquer.'}</span><span class="mpn">${rc?`+${rc} XP`:all?`+${amt} XP`:'50 XP · 100 XP si tu ne fais aucune erreur'}</span>${rc?'':all?`<button class="mpg" data-mr="${esc(key)}">Récupérer ${amt} XP</button>`:'<button class="mpg" disabled>Verrouillé</button>'}</div>`});
+  p:`<div class="mpop" id="mp${ri}" data-pi="${ri}" hidden role="region" aria-label="Récompense du parcours" style="--kc:${rst=='s-lock'?'var(--ign)':'var(--gold)'};--ax:50%"><b class="mpt">Récompense du parcours</b><span class="mpd">${rc?'Récupérée.':all?(perf?'Parcours terminé sans aucune erreur : bravo !':'Parcours terminé.'):'Termine toutes les étapes pour la débloquer.'}</span><span class="mpn">${rc?`+${rc} XP`:all?`+${amt} XP`:'50 XP · 100 XP si tu ne fais aucune erreur'}</span>${rc?'':all?`<button class="mpg" data-mr="${esc(key)}">Récupérer ${amt} XP</button>`:FR?`<button class="mpg" data-mr="${esc(key)}">Récupérer (simulation)</button>`:'<button class="mpg" disabled>Verrouillé</button>'}</div>`});
  return`<section class="menu" aria-labelledby="mnt"><div class="mhd"><div><h2 id="mnt">${I.some(x=>x.k=='new')?'Parcours d’apprentissage du jour':'Parcours de révision du jour'}</h2><p class="mdate">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p>${all?`<p class="mint">Terminé : ${avg} % de réussite en moyenne.</p>`:''}</div></div>
  <ol class="mlist mcol">${T.map(x=>`<li class="mitem${x.ss?' mseg':''}">${x.l}${x.t}${x.c}${x.f||''}${x.p}</li>`).join('')}</ol></section>`}
 function mTog(b){const S=b.closest('.menu,.slwrap');if(!S)return;if(!b.classList.contains('mbx')&&!b.classList.contains('mrt'))b=b.closest('.mitem,.slcol').querySelector('.mbx,.mrt');
@@ -4003,7 +4069,7 @@ function mClose(){document.querySelectorAll('.mpop').forEach(p=>p.hidden=true);d
 document.addEventListener('click',e=>{const rp=e.target.closest&&e.target.closest('[data-mrp]');if(rp)return menuStart(+rp.dataset.mrp,rp.dataset.mk,true);const r=e.target.closest&&e.target.closest('[data-mr]');if(r)return mClaim(r.dataset.mr);const b=e.target.closest&&e.target.closest('[data-mt],[data-sl]');if(b)return mTog(b);if(!(e.target.closest&&e.target.closest('.mpop')))mClose()});
 /* récompense du menu : 50 XP, 100 XP sans aucune erreur ; remplace l'ancien bonus automatique */
 function menuPerfect(){}
-function mClaim(key){const m=(GP.menus||{})[key];if(!m||m.rc||!m.items.length||!m.items.every(x=>x.sc!=null))return;const S=m.items.filter(x=>x.sc>=0),a=S.length&&S.every(x=>x.sc>=100)?100:50;m.rc=a;ST.xp=(ST.xp||0)+a;ST.ou=Date.now();try{save()}catch(e){}nav();
+function mClaim(key){const m=(GP.menus||{})[key];if(!m||m.rc||!m.items.length||!(window.CGSIM_FREE||m.items.every(x=>x.sc!=null)))return;const S=m.items.filter(x=>x.sc>=0),a=S.length&&S.every(x=>x.sc>=100)?100:50;m.rc=a;ST.xp=(ST.xp||0)+a;ST.ou=Date.now();try{save()}catch(e){}nav();
  const d=app.querySelector('.mrt');if(!d)return;try{d.scrollIntoView({block:'center'})}catch(e){}mHop(d);const li=d.closest('.mitem'),f=document.createElement('span');f.className='mxp';f.textContent='+'+a+' XP';li.appendChild(f);setTimeout(()=>f.remove(),1600)}
 function mHop(b){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');clearTimeout(b._ht);b._ht=setTimeout(()=>b.classList.remove('hop'),680)}
 document.addEventListener('pointerover',e=>{if(e.pointerType!='mouse')return;const b=e.target.closest&&e.target.closest('.mbx,.mrt');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))mHop(b)});
