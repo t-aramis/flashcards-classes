@@ -3109,7 +3109,7 @@ function menuBuild(key){key=key||PID;const d=dkey(Date.now()),MM=GP.menus||(GP.m
  const fm=F=>F.q.reduce((a,c)=>a+(c.s||0),0)/F.q.length,far=F=>F.q.filter(c=>c.s!=null&&c.lr<.8).length,
   last=F=>Math.max(0,...F.q.map(c=>c.l||0)),days=F=>last(F)?Math.floor((Date.now()-last(F))/864e5):99,
   pri=F=>(1-fm(F))+far(F)*.15+Math.min(days(F),30)*.03;
- const GRP=st.map(F=>({p:F.p,us:[F],q:F.q,t:F.f}));
+ /* 7.0 : unités à réviser mélangées avant le tri par priorité : à priorité égale (paquet déverrouillé tout neuf…), ordre aléatoire et non plus ordre de tri */const GRP=shuf(st.map(F=>({p:F.p,us:[F],q:F.q,t:F.f})));
  const nRev=GRP.length?Math.min(GRP.length,Math.max(1,slots-2)):0,nNew=Math.min(nf.length,slots-nRev),nRev2=Math.min(GRP.length,slots-nNew);
  nf.slice(0,nNew).forEach(F=>{const q=F.q.filter(c=>!used.has(c)),nw=q.filter(c=>c.s==null).sort((a,b)=>skey(F,a)-skey(F,b)||ordk(a)-ordk(b)),sn=q.filter(c=>c.s!=null).sort(by),g=segOf(F,[...nw,...sn].slice(0,20),false),L=g.L;if(!L.length)return;L.forEach(c=>used.add(c));
   items.push({k:'new',p:F.p,f:F.f,t:F.f,ch:F.ch,why:F.les?`Une nouvelle leçon, suivie de ${L.length} question${pl(L.length)}`:`${L.length} nouvelle${pl(L.length)} question${pl(L.length)}`,ids:L.map(rf),...(g.sg.length?{sg:g.sg}:{})})});
@@ -3120,12 +3120,13 @@ function menuBuild(key){key=key||PID;const d=dkey(Date.now()),MM=GP.menus||(GP.m
  const seen=act.filter(c=>c.s!=null),rp=seen.filter(c=>!used.has(c)),IDS=new Set(items.flatMap(x=>x.ids)),R=seen.length?shuf(rp.slice().sort(by).slice(0,40)).slice(0,20):shuf(act.filter(c=>IDS.has(rf(c)))).slice(0,20);
  if(R.length){const it={k:'rand',t:'Mélange surprise',why:`${R.length} carte${pl(R.length)} déjà vue${pl(R.length)}, tirée${pl(R.length)} ${key=='all'&&PS.length>1?'dans tous tes paquets':'dans tout le paquet'}`,ids:R.map(rf)},o1=one(R);if(o1)it.p=o1;items.push(it)}
  {const CP=colPool(key);if(CP.length){const opts=shuf(CP.slice()).slice(0,3).map(y=>({p:y.p,id:y.id})),ri=items.findIndex(x=>x.k=='rand'),at=ri<0?items.length:ri,pv=items[at-1],ci={k:'col',t:'Collection au choix',why:`${opts.length} collection${pl(opts.length)} tirée${pl(opts.length)} au sort`,ids:[],opts},
-   rpl=pv&&(pv.k=='rev'||(pv.k=='new'&&!pv.un&&items.filter(x=>x.k=='new'&&!x.un).length>1));if(rpl)items.splice(at-1,1,ci);else items.splice(at,0,ci)}}
+   rpl=pv&&(pv.k=='rev'||(pv.k=='new'&&!pv.un&&items.filter(x=>x.k=='new'&&!x.un).length>1));if(rpl)items.splice(at-1,1,ci);else items.splice(at,0,ci);
+   /* 7.0 : la collection est le troisième paquet du parcours (au centre), toujours avant le mélange surprise */{const k=items.indexOf(ci);items.splice(k,1);const r=items.findIndex(x=>x.k=='rand');items.splice(Math.min(2,r<0?items.length:r),0,ci)}}}
  MM[key]={day:d,c:Date.now(),items,sv:1};if(GP.mrd&&GP.mrd.day==d)MM[key].r=GP.mrd.r;save();return MM[key]}
 
 /* 6.8.1 : seules comptent (et sont jouées) les cartes déverrouillées, c'est-à-dire déjà vues (c.s!=null), pas les « Nouvelles ». */
 /* 6.8.0 : étape « collection » du parcours : le paquet qui précède le mélange surprise devient une collection (au moins 10 cartes), à choisir parmi trois tirées au sort */
-const COLMIN=10,COLCAP=20;
+/* 7.0 : une collection entre dans le parcours dès 5 cartes déjà vues */const COLMIN=5,COLCAP=20;
 function colPool(key){key=key||PID;const PS=key=='all'?subsOf():[key],out=[];PS.forEach(p=>{if(!PR.list.some(x=>x.id==p))return;withPack(p,()=>{colAll().forEach((g,gi)=>{if(g.ig||g.i.length<COLMIN)return;const q=colCards(g.id).filter(c=>!isIg(c)&&c.s!=null);if(q.length<COLMIN)return;const ct=catGet(g.g);out.push({p,id:g.id,n:g.n,q,c:colColor(g,gi),cat:ct?ct.n:'',g:ct?ct.id:''})})})});return out}
 function colInfo(p,id){if(!PR.list.some(x=>x.id==p))return null;return withPack(p,()=>{const A=colAll(),i=A.findIndex(g=>g.id==id),g=A[i];return g?{n:g.n,c:colColor(g,i)}:null})}
 /* 7.0 : étape « collection » du parcours. Trois collections au choix, présentées comme dans « Mes collections »
@@ -3155,9 +3156,8 @@ function colTir(key,i){key=key||PID;const m=menuBuild(key),it=m&&m.items[i];if(!
   mm.querySelectorAll('.cok').forEach(k=>{let f=10.5;k.style.fontSize=f+'px';while(f>8.5&&k.scrollWidth>k.clientWidth+.5){f-=.5;k.style.fontSize=f+'px'}})};fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
  const pick=b=>{if(mm.dataset.k)return;mm.dataset.k=1;const y=L[+b.dataset.cp];mHop(b);setTimeout(()=>{close();
   const m2=menuBuild(key),it2=m2&&m2.items[i];if(!it2||it2.k!='col')return home();
-  /* pas de carte déjà présente ailleurs dans le parcours (sauf si la collection n'a rien d'autre) */
-  const oth=new Set(m2.items.filter((x,j)=>j!=i&&x.k!='rand').flatMap(x=>x.ids||[]));
-  const q=withPack(y.p,()=>{let A=y.q.filter(c=>!oth.has(y.p+':'+c.id));if(!A.length)A=y.q.slice();return shuf(A.length>COLCAP?A.sort((a,b)=>wgt(b)-wgt(a)).slice(0,COLCAP):A)});
+  /* la collection peut reprendre des cartes déjà tirées dans une autre étape (à revoir, révision…) */
+  const q=withPack(y.p,()=>{const A=y.q.slice();return shuf(A.length>COLCAP?A.sort((a,b)=>wgt(b)-wgt(a)).slice(0,COLCAP):A)});
   /* le mélange surprise (joué après) perd les cartes de la collection et se complète avec d'autres cartes déjà vues, jamais vues ailleurs dans le parcours */
   {const R=m2.items.find(x=>x.k=='rand'&&x.sc==null);if(R){const cs=new Set(q.map(c=>y.p+':'+c.id)),keep=R.ids.filter(r=>!cs.has(r)),n=R.ids.length-keep.length;
    if(n){const all=new Set([...m2.items.flatMap(x=>x.ids||[]),...cs]),PS=key=='all'?subsOf():[key],cand=[];
