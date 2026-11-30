@@ -2117,8 +2117,6 @@ body[data-tab="stats"] #app>h2>.tag{display:none}
  body.focus .endt{font-size:40px}
  body.focus .etl{max-width:540px;gap:14px}
  body.focus .etile{height:124px}
- body.focus .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- body.focus .opts:has(.opt:nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr))}
  body.focus .opt{min-height:64px;font-size:16.5px}
  body.focus .ti{font-size:24px;max-width:520px}
  body.focus .sess{margin-top:8px}
@@ -4166,7 +4164,14 @@ function encInter(){const q0=Q,l=encLes();Q.c=null;document.body.classList.add('
  if(l){$('#enk').onclick=go;$('#enl').onclick=()=>{if(gone)return;gone=true;scrollTo(0,0);readLesson(l,()=>{if(Q===q0){scrollTo(0,0);show()}},false)}}
  else{app.querySelector('.sin').onclick=go;setTimeout(go,slow?2600:1200)}}
 /* écran de fin animé : roue du rouge au vert, message, tuiles, évolution de l’unité */
-function endChap(){if(!Q.snap||Q.test||!Q.log.length)return null;const fs=new Set(Q.log.map(e=>e.c.f)),ps=new Set(Q.log.map(e=>(Q.own&&Q.own.get(e.c))||PID));if(fs.size!=1||ps.size!=1)return null;const f=[...fs][0],p=[...ps][0];if(!f||!PR.list.some(x=>x.id==p))return null;
+function endChap(){if(!Q.snap||Q.test||!Q.log.length)return null;const ps=new Set(Q.log.map(e=>(Q.own&&Q.own.get(e.c))||PID));if(ps.size!=1)return null;const p=[...ps][0];
+ /* 7.0 : une carte peut appartenir à plusieurs unités. L'unité révisée (Q.fu) fait foi ; sans unité de séance (aléatoire, à corriger, collection),
+    on retient l'unité commune à toutes les cartes jouées (ou, s'il y en a plusieurs, celle qui est l'unité principale de toutes) */
+ let f=null;
+ if(Q.fu&&Q.log.every(e=>inU(e.c,Q.fu)))f=Q.fu;
+ else if(!Q.fu){let I=null;Q.log.forEach(e=>{const u=fsOf(e.c);I=I==null?u:I.filter(x=>u.includes(x))});
+  if(I&&I.length==1)f=I[0];else if(I&&I.length>1){const m=new Set(Q.log.map(e=>e.c.f));if(m.size==1&&I.includes([...m][0]))f=[...m][0]}}
+ if(!f||!PR.list.some(x=>x.id==p))return null;
  const nu=withPack(p,()=>{const g=chapOf(f);return !!g&&g.u.some(u=>u!=f&&(Q.ulN||[]).includes(u))}),cs=withPack(p,()=>fcards(f).filter(c=>!isIg(c)));if(!cs.length)return null;const S=Q.snap.cards,av=g=>Math.round(cs.reduce((a,c)=>a+(g(c)||0),0)/cs.length*100);return{f,nu,a:av(c=>S.has(c)?S.get(c).s:c.s),b:av(c=>c.s)}}
 function endHtmlOld(p){let an=!Q.endp;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)an=false}catch(e){}
  const ok=Q.log.filter(e=>e.r>=.8).length;let st=0,cur=0;Q.log.forEach(e=>{cur=e.r>=.8?cur+1:0;st=Math.max(st,cur)});const cb=(Q.cbx||0)>=5,ch=Q.ech===undefined?(Q.ech=endChap()):Q.ech;
