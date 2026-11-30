@@ -3093,8 +3093,8 @@ const pkName=p=>{const x=PR.list.find(y=>y.id==p);return x?x.name:''};
 const mcard=(r,dp)=>{const[p,id]=mref(r,dp);if(!PR.list.some(x=>x.id==p))return null;return packOf(p).cards.find(c=>c.id==id)||null};
 const mDef=(key,it)=>it&&it.p||(key=='all'?PID:key);
 function menuBuild(key){key=key||PID;const d=dkey(Date.now()),MM=GP.menus||(GP.menus={}),ex=MM[key];let okx=ex&&ex.day==d&&ex.sv===1&&Array.isArray(ex.items)&&!ex.items.some(x=>x.k=='boo')&&!(GP.mrd&&GP.mrd.day==d&&(ex.r||0)<GP.mrd.r);
- const PS=key=='all'?subsOf():[key],own=new Map(),act=[],FS=[],SG=[],UN=[];
- PS.forEach((p,pi)=>withPack(p,()=>{lkCheck();unCollect(p,UN);ST.cards.forEach(c=>{if(!isIg(c)){own.set(c,p);act.push(c)}});const lp=lpGet(),A=ST.cards.filter(c=>!isIg(c));SG.push([p,lp.length,lp.join('|').length,A.length,A.filter(c=>c.s!=null).length,A.filter(c=>c.lr<.8).length].join(':'));folders().filter(f=>!igf(f)).forEach((f,o)=>{const q=fcards(f).filter(c=>!isIg(c));if(q.length)FS.push({ch:chTit(f),p,f,q,les:!!lessonOf(f),cid:chOfU(f)||'',st:lp.includes(f),o,pi,sm:new Map(q.map(c=>[c,sbOf(c).filter(s=>s.p==f).map(s=>({id:s.id,n:s.n,o:s.o,l:subLab(s)}))]))})})}));
+ const PS=key=='all'?subsOf():[key],own=new Map(),UNL=new Set(),act=[],FS=[],SG=[],UN=[];
+ PS.forEach((p,pi)=>withPack(p,()=>{lkCheck();if(ST.unl)UNL.add(p);unCollect(p,UN);ST.cards.forEach(c=>{if(!isIg(c)){own.set(c,p);act.push(c)}});const lp=lpGet(),A=ST.cards.filter(c=>!isIg(c));SG.push([p,lp.length,lp.join('|').length,A.length,A.filter(c=>c.s!=null).length,A.filter(c=>c.lr<.8).length].join(':'));folders().filter(f=>!igf(f)).forEach((f,o)=>{const q=fcards(f).filter(c=>!isIg(c));if(q.length)FS.push({ch:chTit(f),p,f,q,les:!!lessonOf(f),cid:chOfU(f)||'',st:lp.includes(f),o,pi,sm:new Map(q.map(c=>[c,sbOf(c).filter(s=>s.p==f).map(s=>({id:s.id,n:s.n,o:s.o,l:subLab(s)}))]))})})}));
  if(okx&&!SYW&&window.CGPULLED!==false){const CP0=colPool(key),ci=ex.items.findIndex(x=>x.k=='col');if(ex.items.every(x=>x.sc==null)&&((ci<0&&CP0.length)||(ci>=0&&!CP0.length)))okx=false}
  if(okx)return ex;if(SYW||window.CGPULLED===false)return null;
  if(!act.length){delete MM[key];return null}
@@ -3117,8 +3117,8 @@ function menuBuild(key){key=key||PID;const d=dkey(Date.now()),MM=GP.menus||(GP.m
   const L=[...q.filter(c=>c.lr<.8).sort(by),...q.filter(c=>!(c.lr<.8)).sort(by)].slice(0,20);L.forEach(c=>{used.add(c);if(errS.has(c))errR.add(c)});
   const a=q.filter(c=>c.s!=null&&c.lr<.8).length,p=Math.round(fm(G)*100),dd=days(G);
   items.push({k:'rev',p:G.p,f:G.us[0].f,t:G.t,m:p,why:G==worst&&GRP.length>1?'Cette unité doit être consolidée en priorité':dd>=2&&dd<99?`Cette unité n’a pas été révisée depuis ${dd} jours`:a?`${a} carte${pl(a)} à revoir dans cette unité`:`Maîtrise ${p} % · pour consolider`,ids:L.map(rf)})});
- const seen=act.filter(c=>c.s!=null),rp=seen.filter(c=>!used.has(c)),IDS=new Set(items.flatMap(x=>x.ids)),R=seen.length?shuf(rp.slice().sort(by).slice(0,40)).slice(0,20):shuf(act.filter(c=>IDS.has(rf(c)))).slice(0,20);
- if(R.length){const it={k:'rand',t:'Mélange surprise',why:`${R.length} carte${pl(R.length)} déjà vue${pl(R.length)}, tirée${pl(R.length)} ${key=='all'&&PS.length>1?'dans tous tes paquets':'dans tout le paquet'}`,ids:R.map(rf)},o1=one(R);if(o1)it.p=o1;items.push(it)}
+ /* 7.0 : le mélange surprise peut contenir de nouvelles cartes seulement si leur paquet est entièrement déverrouillé */const seen=act.filter(c=>c.s!=null||UNL.has(own.get(c))),rp=seen.filter(c=>!used.has(c)),IDS=new Set(items.flatMap(x=>x.ids)),/* 7.0 : jamais de carte déjà présente dans le parcours, et plus de repli sur les cartes du jour : sans carte disponible, pas de mélange */R=shuf(rp.slice().sort(by).slice(0,40)).slice(0,20);
+ if(R.length){const it={k:'rand',t:'Mélange surprise',why:`${R.length} carte${pl(R.length)} ${R.every(c=>c.s!=null)?`déjà vue${pl(R.length)}, `:''}tirée${pl(R.length)} ${key=='all'&&PS.length>1?'dans tous tes paquets':'dans tout le paquet'}`,ids:R.map(rf)},o1=one(R);if(o1)it.p=o1;items.push(it)}
  {const CP=colPool(key);if(CP.length){const opts=shuf(CP.slice()).slice(0,3).map(y=>({p:y.p,id:y.id})),ri=items.findIndex(x=>x.k=='rand'),at=ri<0?items.length:ri,pv=items[at-1],ci={k:'col',t:'Collection au choix',why:`${opts.length} collection${pl(opts.length)} tirée${pl(opts.length)} au sort`,ids:[],opts},
    rpl=pv&&(pv.k=='rev'||(pv.k=='new'&&!pv.un&&items.filter(x=>x.k=='new'&&!x.un).length>1));if(rpl)items.splice(at-1,1,ci);else items.splice(at,0,ci);
    /* 7.0 : la collection est le troisième paquet du parcours (au centre), toujours avant le mélange surprise */{const k=items.indexOf(ci);items.splice(k,1);const r=items.findIndex(x=>x.k=='rand');items.splice(Math.min(2,r<0?items.length:r),0,ci)}}}
@@ -3127,7 +3127,7 @@ function menuBuild(key){key=key||PID;const d=dkey(Date.now()),MM=GP.menus||(GP.m
 /* 6.8.1 : seules comptent (et sont jouées) les cartes déverrouillées, c'est-à-dire déjà vues (c.s!=null), pas les « Nouvelles ». */
 /* 6.8.0 : étape « collection » du parcours : le paquet qui précède le mélange surprise devient une collection (au moins 10 cartes), à choisir parmi trois tirées au sort */
 /* 7.0 : une collection entre dans le parcours dès 5 cartes déjà vues */const COLMIN=5,COLCAP=20;
-function colPool(key){key=key||PID;const PS=key=='all'?subsOf():[key],out=[];PS.forEach(p=>{if(!PR.list.some(x=>x.id==p))return;withPack(p,()=>{colAll().forEach((g,gi)=>{if(g.ig||g.i.length<COLMIN)return;const q=colCards(g.id).filter(c=>!isIg(c)&&c.s!=null);if(q.length<COLMIN)return;const ct=catGet(g.g);out.push({p,id:g.id,n:g.n,q,c:colColor(g,gi),cat:ct?ct.n:'',g:ct?ct.id:''})})})});return out}
+function colPool(key){key=key||PID;const PS=key=='all'?subsOf():[key],out=[];PS.forEach(p=>{if(!PR.list.some(x=>x.id==p))return;withPack(p,()=>{colAll().forEach((g,gi)=>{if(g.ig||g.i.length<COLMIN)return;/* 7.0 : dans un paquet entièrement déverrouillé, une collection compte aussi ses nouvelles cartes ; sinon, seulement les cartes déjà vues */const q=colCards(g.id).filter(c=>!isIg(c)&&(c.s!=null||!!ST.unl));if(q.length<COLMIN)return;const ct=catGet(g.g);out.push({p,id:g.id,n:g.n,q,c:colColor(g,gi),cat:ct?ct.n:'',g:ct?ct.id:''})})})});return out}
 function colInfo(p,id){if(!PR.list.some(x=>x.id==p))return null;return withPack(p,()=>{const A=colAll(),i=A.findIndex(g=>g.id==id),g=A[i];return g?{n:g.n,c:colColor(g,i)}:null})}
 /* 7.0 : étape « collection » du parcours. Trois collections au choix, présentées comme dans « Mes collections »
    (titre, catégorie et % de réussite sur le paquet). La première est recommandée : celle qui a le plus de cartes
@@ -3160,10 +3160,10 @@ function colTir(key,i){key=key||PID;const m=menuBuild(key),it=m&&m.items[i];if(!
   const q=withPack(y.p,()=>{const A=y.q.slice();return shuf(A.length>COLCAP?A.sort((a,b)=>wgt(b)-wgt(a)).slice(0,COLCAP):A)});
   /* le mélange surprise (joué après) perd les cartes de la collection et se complète avec d'autres cartes déjà vues, jamais vues ailleurs dans le parcours */
   {const R=m2.items.find(x=>x.k=='rand'&&x.sc==null);if(R){const cs=new Set(q.map(c=>y.p+':'+c.id)),keep=R.ids.filter(r=>!cs.has(r)),n=R.ids.length-keep.length;
-   if(n){const all=new Set([...m2.items.flatMap(x=>x.ids||[]),...cs]),PS=key=='all'?subsOf():[key],cand=[];
-    PS.forEach(p=>{if(!PR.list.some(x=>x.id==p))return;withPack(p,()=>ST.cards.forEach(c=>{if(!isIg(c)&&c.s!=null&&!all.has(p+':'+c.id))cand.push([p+':'+c.id,wgt(c)])}))});
+   if(n){const all=new Set([...m2.items.flatMap(x=>x.ids||[]),...cs]),PS=key=='all'?subsOf():[key],cand=[];let anyU=0;
+    PS.forEach(p=>{if(!PR.list.some(x=>x.id==p))return;withPack(p,()=>{if(ST.unl)anyU=1;ST.cards.forEach(c=>{if(!isIg(c)&&(c.s!=null||ST.unl)&&!all.has(p+':'+c.id))cand.push([p+':'+c.id,wgt(c)])})})});
     R.ids=[...keep,...shuf(cand.sort((a,b)=>b[1]-a[1]).slice(0,2*n)).slice(0,n).map(z=>z[0])];
-    const k=R.ids.length;R.why=`${k} carte${s(k)} déjà vue${s(k)}, tirée${s(k)} ${key=='all'&&PS.length>1?'dans tous tes paquets':'dans tout le paquet'}`;if(!k)R.sc=-1}}}it2.opts=L.map((z,j)=>j?{p:z.p,id:z.id}:{p:z.p,id:z.id,r:1});
+    const k=R.ids.length;R.why=`${k} carte${s(k)} ${anyU?'':`déjà vue${s(k)}, `}tirée${s(k)} ${key=='all'&&PS.length>1?'dans tous tes paquets':'dans tout le paquet'}`;if(!k)R.sc=-1}}}it2.opts=L.map((z,j)=>j?{p:z.p,id:z.id}:{p:z.p,id:z.id,r:1});
   Object.assign(it2,{sel:1,cid:y.id,p:y.p,t:y.n,ids:q.map(c=>y.p+':'+c.id),why:`${q.length} carte${s(q.length)} de la collection`});save();menuStart(i,key)},300)};
  mm.querySelectorAll('.cpx').forEach(b=>{b.onclick=()=>pick(b);b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(b)}}});const f=mm.querySelector('.cpx');if(f)f.focus()}
 const menuToday=()=>menuBuild(PID);
