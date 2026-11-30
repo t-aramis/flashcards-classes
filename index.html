@@ -1949,6 +1949,21 @@ body[data-tab="stats"] #app>h2>.tag{display:none}
 #fb.cgbar .nx{min-height:52px;font-size:17px;border-radius:15px}
 .kp button{border-radius:14px;box-shadow:0 3px 0 var(--lift)}
 .etl{gap:10px;max-width:460px}
+/* Étiquettes et textes à trous : étiquettes un peu moins hautes, trous un peu plus grands, même hauteur (40 px) */
+.lt{line-height:2.65}
+.hole{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:96px;min-height:40px;padding:4px 12px;line-height:1.25;vertical-align:middle}
+.pool .opt,.pool .opt.lab,body.focus .pool .opt{min-height:40px;padding:6px 14px;border-radius:12px;box-shadow:0 2px 0 var(--lift)}
+.ci,.lt .ci{box-sizing:border-box;height:40px;min-height:40px;padding:0 10px;line-height:1.25}
+/* titre du chapitre en haut de la carte : un peu plus grand */
+.qch:has(+.q) span{font-size:15px;letter-spacing:0}
+/* explication et aide : fond opaque pour la lisibilité */
+.ex,#fb.cgbar .ex{background:color-mix(in srgb,var(--ac) 8%,var(--sf2));border:1px solid color-mix(in srgb,var(--ac) 28%,var(--bd));color:var(--tx)}
+.hint{background:color-mix(in srgb,var(--ac) 8%,var(--sf2));border:1px solid color-mix(in srgb,var(--ac) 28%,var(--bd));border-left:4px solid var(--ac);color:var(--tx)}
+/* bouton « Aide » : bouton gris classique, pictogramme à l'accent ; ouvert : contour accent */
+.hintb{background:var(--sf2);color:var(--tx);border:1px solid var(--bd);box-shadow:0 2px 0 var(--lift);font-weight:650}
+.hintb svg{color:var(--ac)}
+.hintb.on{background:var(--sf2);color:var(--tx);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac),0 2px 0 var(--lift)}
+.kp .hintb{box-shadow:0 3px 0 var(--lift)}
 .endrv{background:var(--sf2);border-color:var(--sf2)}
 .endbar{background:var(--side);border-top:1px solid var(--bd)}
 
