@@ -1951,8 +1951,14 @@ body[data-tab="stats"] #app>h2>.tag{display:none}
 .etl{gap:10px;max-width:460px}
 /* Étiquettes et textes à trous : étiquettes un peu moins hautes, trous un peu plus grands, même hauteur (40 px) */
 .lt{line-height:2.65}
-.hole{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:96px;min-height:40px;padding:4px 12px;line-height:1.25;vertical-align:middle}
-.pool .opt,.pool .opt.lab,body.focus .pool .opt{min-height:40px;padding:6px 14px;border-radius:12px;box-shadow:0 2px 0 var(--lift)}
+/* 7.0 : hauteur FIXE (40 px) pour toutes les étiquettes, quel que soit leur nombre ou leur place (réserve, ligne de réponse, trous, mots à toucher) :
+   la zone des étiquettes garde sa hauteur de départ (lpHold) sans que les lignes restantes s'étirent */
+.pool,div:has(>.lab.lp){align-items:flex-start;align-content:flex-start}
+.hole{display:inline-block;box-sizing:border-box;height:40px;min-height:40px;min-width:96px;max-width:100%;padding:0 12px;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.lab,.opt.lab,.pool .opt,body.focus .pool .opt,body.focus .opt.lab{display:inline-block;box-sizing:border-box;height:40px;min-height:40px;max-width:100%;padding:0 14px;line-height:37px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;vertical-align:middle;border-radius:12px;box-shadow:0 2px 0 var(--lift)}
+.lab.lp{margin:4px 0}
+@media (min-width:1100px){body.focus .opt.lab,body.focus .pool .opt{min-height:40px;font-size:16px}}
+.pkw{display:inline-block;box-sizing:border-box;height:40px;padding:0 12px;line-height:37px;white-space:nowrap;vertical-align:middle;margin:3px 1px}
 .ci,.lt .ci{box-sizing:border-box;height:40px;min-height:40px;padding:0 10px;line-height:1.25}
 /* titre du chapitre en haut de la carte : un peu plus grand */
 .qch:has(+.q) span{font-size:15px;letter-spacing:0}
