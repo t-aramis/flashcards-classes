@@ -2219,26 +2219,29 @@ body[data-tab="stats"] #app>h2>.tag{display:none}
 /* 7.0 : réponse à écrire : zone de texte d'une ligne qui s'agrandit si la réponse est longue */
 textarea.ti{display:block;resize:none;overflow:hidden;line-height:1.3;min-height:0;padding:16px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 /* 7.0 : téléphone (< 700 px), questions à écrire (réponse, texte à trous, tableau) : le bouton Valider est seul, en bas de l'écran,
-   sur toute la largeur (classe v7bar posée par v7.js), comme Duolingo ; le bouton Aide reste dans la carte. */
+   sur toute la largeur, comme Duolingo. v7.js déplace sa ligne hors de la carte, dans #v7bar (enfant de body), et la remet après la
+   validation ; le bouton Aide reste dans la carte. */
+#v7bar{display:none}
 @media (max-width:699px){
-body.focus.v7bar #ans>.row:has(>#tb){position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);justify-content:stretch!important}
-body.focus.v7bar #tb{flex:1 1 auto;width:100%;min-height:52px;font-size:17px}
-body.focus.v7bar .qwrap{padding-bottom:84px;animation-fill-mode:backwards}
+body.focus.v7bar #v7bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+#v7bar>.row{margin:0!important;padding:0;justify-content:stretch!important}
+#v7bar #tb{flex:1 1 auto;width:100%;min-height:52px;font-size:17px}
+body.focus.v7bar .qwrap{animation-fill-mode:backwards}
+body.focus.v7bar #app{padding-bottom:90px}
 body.focus.v7bar .v7hw{display:flex;justify-content:center;margin-top:12px}
-body.focus.kb.v7bar #ans>.row:has(>#tb){bottom:auto;top:calc(var(--vvt,0px) + var(--vvh,100vh));transform:translateY(-100%);padding-bottom:10px}
+body.focus.kb.v7bar #v7bar{bottom:auto;top:calc(var(--vvt,0px) + var(--vvh,100vh));transform:translateY(-100%);padding-bottom:10px}
 }
-/* 7.0 : clavier ouvert (classe kb posée par v7.js) : la barre de séance et tout ce qui entoure la carte disparaissent ; la carte garde
-   sa taille, en haut de la partie visible ; l'intitulé rétrécit seulement si la carte ne tient pas au-dessus du bouton Valider. */
+/* 7.0 : clavier ouvert (classe kb posée par v7.js) : la barre de séance et l'entourage de la carte disparaissent (sauf « Passer ») ;
+   la carte garde sa taille, en haut de la partie visible ; l'intitulé rétrécit seulement si la carte et « Passer » ne tiennent pas
+   au-dessus du bouton Valider (v7.js, au pixel près). */
 body.focus.kb{overflow:hidden}
 body.focus.kb #app{position:fixed;left:0;right:0;top:var(--vvt,0px);margin:0;max-width:none;width:auto;padding:12px 12px 0;z-index:20;background:var(--bg)}
-body.focus.kb #app>:not(.qwrap){display:none!important}
+body.focus.kb #app>:not(.qwrap):not(.skr){display:none!important}
+body.focus.kb #app>.skr{margin-top:6px}
 body.focus.kb .pins,body.focus.kb .hintn{display:none}
 body.focus.kb .qwrap{margin:0!important;padding-bottom:0!important}
-body.focus.kb .qcard{margin:0!important;max-height:calc(var(--vvh,400px) - var(--v7bh,0px) - 24px);overflow-y:auto;scrollbar-width:none}
-body.focus.kb .qcard::-webkit-scrollbar{display:none}
+body.focus.kb .qcard{margin:0!important}
 body.focus.kb .qcard .qi{max-height:calc(var(--vvh,400px)*.22);width:auto}
-/* animation d'ouverture pendant que le clavier se déploie déjà (première carte à écrire) : centrée dans la partie visible */
-body.kbp #app .sin{min-height:0;height:calc(var(--vvh,400px) - 140px)}
 
 /* 7.0 : guillemet, apostrophe ou parenthèse + trou ou étiquette : jamais séparés en fin de ligne */
 .nbg{white-space:nowrap}
@@ -4318,7 +4321,7 @@ const SHT=['On bat les cartes…','On mélange le paquet…','Les cartes se mél
 const eyi=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 function lesSkip(){if(!Q||!Q.les||!Q.list.length||Q.solo||Q.test)return false;const f=Q.les.f,p=(Q.own&&Q.own.get(Q.list[0]))||PID;if(!f||!PR.list.some(x=>x.id==p))return false;const cs=withPack(p,()=>fcards(f));return cs.length>0&&cs.every(c=>c.s!=null)&&Math.round(cs.reduce((a,c)=>a+c.s,0)/cs.length*100)>=100}
 const SIC={eo:eyi('<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>'),ec:eyi('<path d="M3 10.5c2.2 3 5.3 4.6 9 4.6s6.8-1.6 9-4.6M12 15.1v3.4M6.7 13.8l-1.6 2.7M17.3 13.8l1.6 2.7"/>'),fix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>'};
-function sInter(k,cn){if(k=='start'&&window.v7kp)v7kp();const q0=Q,n=k=='count'||k=='clean'?Q.N:k=='hard'?cn:Q.list.length,pl=n>1?'s':'';Q.c=null;document.body.classList.add('focus');if(Q.kh){document.removeEventListener('keydown',Q.kh);Q.kh=null}let slow=true;try{slow=!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function sInter(k,cn){const q0=Q,n=k=='count'||k=='clean'?Q.N:k=='hard'?cn:Q.list.length,pl=n>1?'s':'';Q.c=null;document.body.classList.add('focus');if(Q.kh){document.removeEventListener('keydown',Q.kh);Q.kh=null}let slow=true;try{slow=!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  const pk=L=>L[Math.random()*L.length|0],it=Q.menu&&GP&&GP.menus&&GP.menus[Q.menu.key]&&GP.menus[Q.menu.key].items[Q.menu.i],nw=k=='start'&&!Q.test?Q.list.filter(c=>c.s==null).length:0,nws=nw>1?'s':'',sk=(it&&it.k=='col')||Q.cx?'col':Q.test?'':it&&it.un?(it.ua?'':'unl'):it&&it.k=='err'?'err':(it&&it.k=='new')?'new':/* 7.0 : nouvelles cartes hors parcours d’apprentissage (paquet déverrouillé, séance libre) : pas d’ordre de tri */n&&nw==n?'newr':nw&&Q.fu?'add':'',s1=n==1&&['start','fix','hard','clean','count'].includes(k);
  const T={start:Q.eyes?['seyes',pk(['On y va les yeux fermés ?','Les yeux fermés !','Tu connais ça par cœur…','Même plus besoin de la leçon !','Une unité que tu maîtrises…']),'Unité maîtrisée à 100 % : on passe la leçon',2400]:sk=='unl'?['sunl',pk(['Unité bilan débloquée !','Le bilan du chapitre est ouvert !','Tu as débloqué le bilan !','Du nouveau dans ce chapitre !','Place au bilan !']),`${n} carte${pl} dans « ${esc(it.f||'')} »`,2600]:sk=='col'?['scol',pk(['Ta collection est prête !','Collection choisie : on y va !','On ouvre la collection…','Un thème, rien que pour toi…','Sortons la collection !','Thème du jour : à toi de jouer !','On rassemble la collection…']),`${Q.cx?'«\u00a0'+esc(Q.cx.n)+'\u00a0» · ':''}${n} carte${pl}${nw==n?(n>1?', toutes nouvelles':', nouvelle'):nw?`, dont ${nw} nouvelle${nws}`:''}`,2300]:sk=='err'?['serr',pk(n>1?['Chasse aux erreurs…','On reprend ce qui a coincé…','On remet les fiches d’aplomb…','Opération rattrapage…']:['Chasse à l’erreur…','On reprend ce qui a coincé…','On remet la fiche d’aplomb…','Opération rattrapage…']),`${n} carte${pl} à corriger`,2000]:sk=='new'?['snew',pk(n>1?['Nouvelle unité : on apprend…','Découverte des cartes…','Une carte après l’autre…','On pose les bases…']:['Une nouvelle carte à découvrir…','Découverte de la carte…','On pose les bases…']),n>1?(nw==n?`${n} nouvelles cartes, dans l’ordre`:nw?`${nw} nouvelle${nws} carte${nws} dans l’ordre, puis ${n-nw} déjà vue${n-nw>1?'s':''}`:`${n} cartes, dans l’ordre`):nw?'1 nouvelle carte':'1 carte',2200]:sk=='newr'?['snr',pk(n>1?['Des cartes inédites…','Tout est nouveau ici…','Place à la découverte…','Découverte en vrac…']:['Une carte inédite…','Place à la découverte…','Une nouvelle carte t’attend…']),n>1?`${n} nouvelles cartes, dans le désordre`:'1 nouvelle carte',2400]:sk=='add'?['sadd',pk(nw>1?['Du nouveau dans cette unité !','De nouvelles cartes sont arrivées !','L’unité s’est enrichie !','Des cartes toutes neuves t’attendent…']:['Du nouveau dans cette unité !','Une nouvelle carte est arrivée !','L’unité s’est enrichie !','Une carte toute neuve t’attend…']),`${n} cartes, dont ${nw} nouvelle${nws}`,2500]:['sshuf',pk(n>1?SHT:['Une petite révision…','Juste une carte…','Révision express…','Une carte, et c’est tout !']),Q.test?`${Q.menu?'Rejeu':'Mode test'} · ${n} carte${pl}`:`${n} carte${pl} au programme${nw?`, dont ${nw} nouvelle${nws}`:''}`,2000],fix:['sfix','Correction',`${n} carte${pl} à retravailler`,1700],combo:['scombo',`Combo ×${cn}`,cn==5?'Cinq d’affilée !':CBQ[(cn/5-2)%CBQ.length],1500],les:['sles',(L=>L[Math.random()*L.length|0])(Q.list.length&&Q.list.every(c=>c.s==null)?['Découverte de la leçon…','Une nouvelle leçon t’attend…','On ouvre une nouvelle unité…']:['Relecture de la leçon…','On rouvre le cahier…','Un coup d’œil à la leçon…','Petit rappel avant les questions…']),Q.les?esc(Q.les.title||Q.les.f||''):'',1800],brk:['sbrk',pk(['Combo interrompu…','Le combo s’arrête là.','Aïe, le combo est tombé !','Fin de série…','On repart de zéro !',`Combo ×${cn} envolé…`]),`Tu en étais à ${cn} bonnes réponses d’affilée.${Q.cbko?'<br>La surcharge d’XP s’arrête aussi.':''}`,2000],oc:['soc',pk(['Surcharge d’XP !','Surcharge activée !','Les XP doublent !','Mode surcharge !','XP ×2 !']),pk(['Combo ×10 : tes XP sont doublés tant que le combo tient.','Dix d’affilée : chaque bonne réponse compte double.','Continue, tant que tu ne te trompes pas, tout compte double.']),2300],brk2:['sbrk2',pk(['Combo et surcharge envolés…','Fin de la surcharge.','Le combo et la surcharge s’arrêtent là.','Retour à la normale…','Aïe, tout est retombé !']),`Tu en étais à ${cn} bonnes réponses d’affilée.<br>Tes XP ne sont plus doublés.`,2300],hard:['shard',pk(n>1?['Attention, ça se complique…','On passe aux choses sérieuses…','Accroche-toi, ça se corse…','Place aux questions difficiles…','Dernière ligne droite, la plus raide…']:['Attention, ça se complique…','On passe aux choses sérieuses…','Accroche-toi, ça se corse…','Place à la question difficile…','Dernière ligne droite, la plus raide…']),n>1?`${n} questions difficiles pour finir`:'Une question difficile pour finir',2100],clean:['sclean',pk(['Aucune erreur !','Pas la moindre faute !','Tout juste, du début à la fin !','Impeccable !','Rien à corriger !']),(n>1?`${n} cartes, ${n} bonnes réponses`:'1 carte, 1 bonne réponse'),2400],count:['scount','Comptage des points…',`<span id="sct">Carte 1 sur ${n}</span>`,2000],sec:['ssec',k=='sec'?esc(cn.n):'',k=='sec'?esc(cn.c||'Unité secondaire'):'',1700]}[k],ey=k=='start'&&Q.eyes,bd=k=='hard'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 21 19.5H3z"/><path d="M12 10.4v4M12 17.1v.1"/></svg>':ey?SIC.eo+SIC.ec:k=='fix'?SIC.fix:k=='start'&&sk=='unl'?LKO:k=='combo'||k=='brk'||k=='brk2'?ICO.bolt:k=='oc'?'<b class="x2">×2</b>':k=='start'&&sk=='err'?ICO.x+ICO.check:k=='start'&&sk=='col'?ICO.col:k=='start'&&sk=='newr'?'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.8l2.3 6.9 6.9 2.3-6.9 2.3L12 21.2l-2.3-6.9L2.8 12l6.9-2.3z"/></svg>':k=='start'&&sk=='add'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></svg>':'';
  if(k=='start'&&sk=='unl'&&it)it.ua=1;app.innerHTML=`<div class="sin ${T[0]}${s1?' s1':''}" role="status"${k=='start'&&sk=='col'&&Q.cx?` style="--sc:${Q.cx.c}"`:''}><div class="sdeck" aria-hidden="true">${(s1?[2]:[0,1,2,3,4]).map(i=>`<i style="--i:${i}"></i>`).join('')}${bd?`<span class="sbdg${ey?' sby':k=='start'&&sk=='err'?' sbx':''}">${bd}</span>`:''}</div><b>${T[1]}</b><span>${T[2]}</span></div>`;
@@ -5041,42 +5044,45 @@ function subPurge(){let ch=false;const now=Date.now();if(ST.cats)Object.keys(ST.
 
 /* 7.0 : clavier virtuel pendant une séance (téléphone, tablette).
    - kb sur body quand un champ de la carte a le focus et que la partie visible a rétréci ; --vvh / --vvt = hauteur et position de la partie visible ;
-     l'intitulé rétrécit (min. 14 px) seulement si la carte ne tient pas au-dessus du bouton Valider.
-   - v7bar (téléphone, question à écrire) : bouton Valider seul en bas de l'écran ; --v7bh = sa hauteur ; le bouton Aide est replacé dans la carte.
-   - v7kp() : à l'ouverture d'une séance dont la première carte est à écrire, un champ invisible prend le focus pendant le geste
-     (le clavier de l'iPhone ne s'ouvre que pendant un geste) ; la zone de réponse le reprend dès que la carte s'affiche.
-   - focus sans défilement de la page dans la carte (évite le défilement d'iOS et le flou du haut de l'écran). */
+     l'intitulé rétrécit (min. 14 px) seulement si la carte et « Passer » ne tiennent pas au-dessus du bouton Valider.
+   - v7bar (téléphone, question à écrire) : la ligne du bouton Valider est déplacée dans #v7bar (enfant de body, en bas de l'écran ou
+     au-dessus du clavier) et remise à sa place après la validation ; le bouton Aide est replacé dans la carte.
+   - toucher une zone de réponse : focus sans défilement de la page (évite le défilement d'iOS et le flou du haut de l'écran). */
 (()=>{const vv=window.visualViewport,B=document.body,coarse=()=>matchMedia('(pointer:coarse)').matches,phone=()=>innerWidth<700;
- const f0=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){if(coarse()&&this.closest&&(this.closest('.qcard')||this.id=='v7kp'))return f0.call(this,Object.assign({preventScroll:true},o||{}));return f0.call(this,o)};
- window.v7kp=()=>{try{if(!coarse()||!Q||!Q.list||!Q.list[0]||!['text','cloze','table'].includes(Q.list[0].t))return;let p=document.getElementById('v7kp');
-  if(!p){p=document.createElement('input');p.id='v7kp';p.name='search_v7';p.setAttribute('autocomplete','off');p.setAttribute('aria-hidden','true');p.tabIndex=-1;p.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;margin:0;pointer-events:none';B.appendChild(p)}
-  p.focus();B.classList.add('kbp')}catch(e){}};
- const dropP=()=>{const p=document.getElementById('v7kp');if(p)p.remove();B.classList.remove('kbp')};
- document.addEventListener('focusin',e=>{if(e.target.id!='v7kp')dropP()});
- const bar=()=>{const A=document.querySelector('.qcard #ans'),tb=A&&A.querySelector('#tb'),on=!!tb&&!tb.disabled&&phone()&&B.classList.contains('focus')&&!!A.querySelector('.ti:not(:disabled),.ci:not(:disabled),.tc:not(:disabled)');
-  if(on){const row=tb.parentNode,hb=row.querySelector('.hintb');if(hb){let w=A.querySelector('.v7hw');if(!w){w=document.createElement('div');w.className='hintw v7hw';row.before(w)}w.appendChild(hb);hb.style.minWidth=''}}
+ const f0=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){if(coarse()&&this.closest&&this.closest('.qcard'))return f0.call(this,Object.assign({preventScroll:true},o||{}));return f0.call(this,o)};
+ const FS='.qcard textarea.ti,.qcard input.ci,.qcard input.tc';
+ document.addEventListener('touchend',e=>{const t=e.target&&e.target.closest&&e.target.closest(FS);if(!t||t.disabled||document.activeElement===t)return;e.preventDefault();t.focus({preventScroll:true})},{passive:false});
+ let P=null;const portal=()=>{if(!P){P=document.createElement('div');P.id='v7bar';B.appendChild(P)}return P};
+ const back=row=>{if(row._v7ph&&row._v7ph.isConnected){row._v7ph.replaceWith(row)}else row.remove();row._v7ph=null};
+ const bar=()=>{const Pb=portal(),A=document.querySelector('.qcard #ans');
+  for(const r of [...Pb.children]){if(!r._v7ph||!r._v7ph.isConnected)r.remove()}
+  const tb=document.getElementById('tb'),on=!!A&&!!tb&&!tb.disabled&&!(typeof Q!='undefined'&&Q&&Q.done)&&!document.querySelector('#fb:not(:empty)')&&phone()&&B.classList.contains('focus')&&!!A.querySelector('.ti:not(:disabled),.ci:not(:disabled),.tc:not(:disabled)');
+  if(on){const row=tb.parentNode;if(row.parentNode!==Pb){const hb=row.querySelector('.hintb');if(hb){let w=A.querySelector('.v7hw');if(!w){w=document.createElement('div');w.className='hintw v7hw';row.before(w)}w.appendChild(hb);hb.style.minWidth=''}
+    const ph=document.createComment('v7bar');row.before(ph);row._v7ph=ph;Pb.appendChild(row)}}
+  else for(const r of [...Pb.children])back(r);
   if(on!=B.classList.contains('v7bar'))B.classList.toggle('v7bar',on);
-  if(on){const r=tb.parentNode.getBoundingClientRect().height;B.style.setProperty('--v7bh',Math.round(r)+'px')}else B.style.removeProperty('--v7bh')};
- if(!vv){new MutationObserver(bar).observe(document.getElementById('app'),{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});return}
+  if(on)B.style.setProperty('--v7bh',Math.round(Pb.getBoundingClientRect().height)+'px');else B.style.removeProperty('--v7bh')};
+ const MO=f=>new MutationObserver(f).observe(document.getElementById('app'),{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+ if(!vv){MO(bar);return}
  let base=Math.max(innerHeight,vv.height),raf=0,lastW=innerWidth;
  const reset=()=>{const q=document.querySelector('.qcard>.q');if(q&&q.dataset.v7fs){q.style.fontSize='';delete q.dataset.v7fs}};
  const fit=()=>{const c=document.querySelector('.qcard'),q=c&&c.querySelector(':scope>.q');if(!c||!q)return;
+  const sk=document.querySelector('#app>.skr'),skh=sk?sk.getBoundingClientRect().height+6:0,
+   lim=(B.classList.contains('v7bar')&&P?P.getBoundingClientRect().top:vv.offsetTop+vv.height)-8-skh;
   q.style.fontSize='';let fs=Math.floor(parseFloat(getComputedStyle(q).fontSize)||22);const min=14;
-  while(c.scrollHeight>c.clientHeight+1&&fs>min){fs-=1;q.style.fontSize=fs+'px';q.dataset.v7fs=fs}
-  const ae=document.activeElement;if(ae&&c.contains(ae)&&c.scrollHeight>c.clientHeight+1)ae.scrollIntoView({block:'nearest'})};
+  while(c.getBoundingClientRect().bottom>lim&&fs>min){fs-=.5;q.style.fontSize=fs+'px';q.dataset.v7fs=fs}};
  const up=()=>{raf=0;if(innerWidth!=lastW){lastW=innerWidth;base=Math.max(innerHeight,vv.height)}
-  if(!B.classList.contains('focus'))dropP();
   B.style.setProperty('--vvh',Math.round(vv.height)+'px');B.style.setProperty('--vvt',Math.round(vv.offsetTop)+'px');
   bar();
   const ae=document.activeElement,typing=!!ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&!ae.disabled&&!!ae.closest('#app .qcard')&&B.classList.contains('focus');
   if(!typing&&!B.classList.contains('kb'))base=Math.max(base,innerHeight,vv.height);
   const kb=typing&&vv.height<base-110;
-  if(kb){if(!B.classList.contains('kb'))B.classList.add('kb');if(scrollY>0)scrollTo(0,0);fit()}
+  if(kb){if(!B.classList.contains('kb'))B.classList.add('kb');if(scrollY>0){scrollTo(0,0);B.style.setProperty('--vvt',Math.round(vv.offsetTop)+'px')}fit()}
   else if(B.classList.contains('kb')){B.classList.remove('kb');reset()}};
  const sch=()=>{if(!raf)raf=requestAnimationFrame(up)};
  vv.addEventListener('resize',sch);vv.addEventListener('scroll',sch);addEventListener('resize',sch);
  document.addEventListener('focusin',()=>setTimeout(sch,60));document.addEventListener('focusout',()=>setTimeout(sch,60));
- new MutationObserver(sch).observe(document.getElementById('app'),{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+ MO(sch);
 })();
 
 </script></body></html>
