@@ -2104,7 +2104,7 @@ body[data-tab="stats"] #app>h2>.tag{display:none}
  .gcw,.gcl .fblk{scroll-margin-top:calc(var(--toph,64px) + var(--ltbh,0px) + 18px)}
  .v7flash{animation:v7flash 1.1s var(--ease-out)}
  @keyframes v7flash{0%,30%{outline:2px solid var(--pc);outline-offset:4px}100%{outline:2px solid transparent;outline-offset:10px}}
- .cdk{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 12px}
+ .cdk{grid-template-columns:repeat(auto-fill,minmax(max(124px,calc((100% - 48px)/5)),1fr));gap:26px 12px}
 
  /* ---- Créer : formulaire à gauche, classement et enregistrement à droite ---- */
  #app .card.v7form{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0 28px;align-items:start;padding:0;border:0;background:none;box-shadow:none}
@@ -3553,7 +3553,7 @@ const catGet=k=>{const v=k&&colM()[k];return v&&!v.x&&v.t?catRaw([k,v]):null};
 function catNew(n,col){n=String(n||'').replace(/\s+/g,' ').trim().slice(0,40);if(!n)return null;COLV++;const now=Date.now(),id='g'+uid(),L=catAll();colM()[id]={t:1,n,col:catT(col).k,o:L.length?L[L.length-1].o+1:0,u:now,c:now};ST.ou=Math.max(now,(ST.ou||0)+1);return id}
 function catSet(k,n,col){const v=colM()[k];n=String(n||'').replace(/\s+/g,' ').trim().slice(0,40);if(!v||v.x||!v.t||!n)return false;v.n=n;v.col=catT(col).k;colTouch(k);return true}
 function catDel(k){if(!catGet(k))return;colAll().forEach(g=>{if(g.g==k){delete colM()[g.id].g;colTouch(g.id)}});COLV++;const n=Date.now();colM()[k]={x:1,u:n};ST.ou=Math.max(n,(ST.ou||0)+1)}
-function colCat(k,g){const v=colM()[k];if(!v||v.x||v.t)return;if(g)v.g=g;else delete v.g;colTouch(k)}
+function colCat(k,g){const v=colM()[k];if(!v||v.x||v.t)return;/* 7.0 : en changeant de catégorie, la collection perd son rang manuel : elle s'insère par ordre alphabétique dans la nouvelle */if((v.g||'')!==(g||''))delete v.o;if(g)v.g=g;else delete v.g;colTouch(k)}
 const colColor=(g,i)=>{if(g.ig)return'var(--ign)';const c=catGet(g.g);return c?catClr(c.col):colCl(i)};
 const colCl=i=>['var(--new)','var(--ok)','var(--warn)','var(--rand)','var(--ac)','var(--retry)'][i%6];
 function colTouch(k){COLV++;const v=colM()[k];const n=Date.now();v.u=n;ST.ou=Math.max(n,(ST.ou||0)+1)}
@@ -3614,7 +3614,7 @@ function coEdit(){if(!D)return;coDlg({title:'Collections de cette carte',sub:'Un
 /* vue « Collections » de Mes cartes */
 const colSegHtml=()=>`<div class="seg segi" role="tablist" aria-label="Affichage"><button role="tab" aria-selected="false" id="vf"><b>Unités</b></button><button role="tab" aria-selected="false" id="vc"><b>Cartes</b></button><button role="tab" aria-selected="true" class="on" id="vk"><b>Collections</b></button></div>`;
 const COSORT={cat:'Par catégories',az:'Ordre alphabétique (A → Z)',za:'Ordre alphabétique inversé (Z → A)',new:'Plus récentes d’abord',old:'Plus anciennes d’abord',most:'Plus de cartes d’abord',least:'Moins de cartes d’abord',best:'Mieux maîtrisées d’abord',worst:'À retravailler d’abord'};
-const colCmp=(a,b)=>a.n.localeCompare(b.n,'fr',{sensitivity:'base',numeric:true})||a.c-b.c;
+/* 7.0 : comparateur Intl.Collator créé une fois (localeCompare avec options recrée un comparateur à chaque appel) */const COLL=new Intl.Collator('fr',{sensitivity:'base',numeric:true});const colCmp=(a,b)=>COLL.compare(a.n,b.n)||a.c-b.c;
 function colStat(g){const cs=colCards(g.id),seen=cs.filter(c=>c.s!=null);return{cs,n:cs.length,seen:seen.length,m:cs.length?cs.reduce((a,c)=>a+(c.s||0),0)/cs.length:0,rev:cs.some(c=>!c.ig&&c.s!=null&&c.lr<.8)}}
 function colList(){const A=colAll(),ix=new Map(A.map((g,i)=>[g.id,i])),q=SQ.trim();
  let L=A.map(g=>({g,S:colStat(g),i:ix.get(g.id)}));
@@ -3622,7 +3622,7 @@ function colList(){const A=colAll(),ix=new Map(A.map((g,i)=>[g.id,i])),q=SQ.trim
  if(!CTM)L=L.filter(x=>CTF=='new'?!x.S.seen:CTF=='rev'?x.S.rev:CTF=='mas'?(x.S.n&&x.S.m>=.995):CTF=='ign'?x.g.ig:true);
  const k={cat:(a,b)=>colCmp(a.g,b.g),az:(a,b)=>colCmp(a.g,b.g),za:(a,b)=>colCmp(b.g,a.g),new:(a,b)=>b.g.c-a.g.c,old:(a,b)=>a.g.c-b.g.c,most:(a,b)=>b.S.n-a.S.n||colCmp(a.g,b.g),least:(a,b)=>a.S.n-b.S.n||colCmp(a.g,b.g),best:(a,b)=>b.S.m-a.S.m||colCmp(a.g,b.g),worst:(a,b)=>a.S.m-b.S.m||colCmp(a.g,b.g)}[CSO]||((a,b)=>colCmp(a.g,b.g));
  return{all:A,L:L.sort(k)}}
-function colFit(){if(tab!='list'||LV!='k')return;app.querySelectorAll('.cot').forEach(t=>{const i=t.firstChild;if(!i)return;let f=14.5;t.style.fontSize=f+'px';t.classList.remove('brk');const over=()=>i.offsetHeight>t.clientHeight+.5||i.scrollWidth>t.clientWidth+.5;while(f>10&&over()){f-=.5;t.style.fontSize=f+'px'}if(over())t.classList.add('brk')});app.querySelectorAll('.cok').forEach(k=>{let f=10.5;k.style.fontSize=f+'px';while(f>8.5&&k.scrollWidth>k.clientWidth+.5){f-=.5;k.style.fontSize=f+'px'}})}
+/* 7.0 : même calcul, mais résultat mémorisé (texte + taille de la case) : un nouvel affichage (dépôt en mode Trier, filtre…) ne remesure que les titres jamais vus */const CFC=new Map();function colFit(){if(tab!='list'||LV!='k')return;const T=[...app.querySelectorAll('.cot')].filter(t=>t.firstChild),K=[...app.querySelectorAll('.cok')];T.forEach(t=>{t.style.fontSize='14.5px';t.classList.remove('brk')});K.forEach(k=>{k.style.fontSize='10.5px'});const kt=T.map(t=>'t|'+t.firstChild.textContent+'|'+t.clientWidth+'|'+t.clientHeight),kk=K.map(k=>'k|'+k.textContent+'|'+k.clientWidth);const todoT=[],todoK=[];T.forEach((t,j)=>{const c=CFC.get(kt[j]);if(c){t.style.fontSize=c.f+'px';if(c.b)t.classList.add('brk')}else todoT.push(j)});K.forEach((k,j)=>{const c=CFC.get(kk[j]);if(c)k.style.fontSize=c.f+'px';else todoK.push(j)});todoT.forEach(j=>{const t=T[j],i=t.firstChild;let f=14.5;const over=()=>i.offsetHeight>t.clientHeight+.5||i.scrollWidth>t.clientWidth+.5;while(f>10&&over()){f-=.5;t.style.fontSize=f+'px'}const b=over();if(b)t.classList.add('brk');CFC.set(kt[j],{f,b})});todoK.forEach(j=>{const k=K[j];let f=10.5;while(f>8.5&&k.scrollWidth>k.clientWidth+.5){f-=.5;k.style.fontSize=f+'px'}CFC.set(kk[j],{f})})}
 function colView(){if(COP&&!colGet(COP))COP=null;const{all:A,L}=colList(),act=!CFO&&(CTF!='all'||CSO!='cat');
  const deck=x=>{const g=x.g,S=x.S,ct=catGet(g.g),pc=Math.round(S.m*100);return`<div class="skc${g.ig?' cig':''}${CSM&&CSC.has(g.id)?' sel':''}" data-cid="${g.id}">${CSM?`<span class="cschk" aria-hidden="true">${ICO.check}</span>`:''}<div class="mbx co" role="button" tabindex="0" data-co="${g.id}" aria-haspopup="dialog" aria-label="${esc(g.n)}${ct?', catégorie '+esc(ct.n):''} : ${S.n} carte${S.n>1?'s':''}, ${pc} % de réussite${g.ig?' (ignorée)':''}${CSM&&CSC.has(g.id)?' (sélectionnée)':''}" style="--bc:${colColor(g,x.i)}"><span class="mbc c4"></span><span class="mbc c3"></span><span class="mbc c2"></span><span class="mbc c1 cc"><span class="cok"${ct?` style="color:${catClr(ct.col)}"`:''}>${ct?esc(ct.n):''}</span><span class="cot"><span class="cotx">${esc(g.n)}</span></span><span class="cos"><span>${pc} %</span></span></span></div>${g.ig?'<div class="mt" style="font-size:12px;margin:0">ignorée</div>':''}</div>`};
  const C=catAll(),flt=!CTM&&!!(SQ.trim()||CTF!='all'),opg=COP&&colGet(COP),isOpen=id=>!C.length||CTM||flt||CCO.has(id)||!!(opg&&(catGet(opg.g)?opg.g:'_')==id),grid=a=>`<div class="cdk">${a.map(deck).join('')}</div>`,srt=a=>a.slice().sort((p,q)=>grpCmp(p.g,q.g)),
@@ -3677,7 +3677,7 @@ function colMenuBind(){const fm=$('#fmenu');if(!fm||!COP)return;const k=COP,cl=(
  B('codl',b=>{if(!b.dataset.s){b.dataset.s=1;b.querySelector('span').textContent='Confirmer ? (les cartes sont conservées)';return}colDel(k);save();shut();list();toast('Collection supprimée · les cartes sont conservées')});
  setTimeout(()=>{try{(fm.querySelector('.fmi.pri')||fm.querySelector('.fmi')).focus({preventScroll:true})}catch(e){}},30)}
 /* 6.5.0 : « Trier » dans Collections (glisser-déposer, même principe que les unités) */
-const grpCmp=(a,b)=>((a.o==null?1e9:a.o)-(b.o==null?1e9:b.o))||colCmp(a,b);
+/* 7.0 : rang dans la catégorie : collections triées à la main (o) dans leur ordre ; une collection sans rang (nouvelle, ou arrivée d'une autre catégorie) s'insère juste après la dernière, dans cet ordre, qui la précède alphabétiquement (en tête s'il n'y en a pas) */let CRK=null,CRV=-1;const colRank=()=>{if(CRK&&CRV===COLV)return CRK;CRV=COLV;const m=new Map(),G=new Map();colAll().forEach(g=>{const k=catGet(g.g)?g.g:'';if(!G.has(k))G.set(k,[]);G.get(k).push(g)});G.forEach(a=>{const L=a.filter(g=>g.o!=null).sort((x,y)=>x.o-y.o||colCmp(x,y));a.filter(g=>g.o==null).sort(colCmp).forEach(u=>{let at=0;L.forEach((g,j)=>{if(colCmp(g,u)<0)at=j+1});L.splice(at,0,u)});L.forEach((g,i)=>m.set(g.id,i))});CRK=m;queueMicrotask(()=>{CRK=null});return m};const grpCmp=(a,b)=>{const R=colRank();return((R.has(a.id)?R.get(a.id):1e9)-(R.has(b.id)?R.get(b.id):1e9))||colCmp(a,b)};
 const colGrp=cid=>colAll().filter(g=>(catGet(g.g)?g.g:'')==cid).sort(grpCmp).map(g=>g.id);
 function ctApply(it,d){
  if(it.t=='cat'){const ids=catAll().map(c=>c.id).filter(x=>x!=it.id);let at=d.ref===''?ids.length:ids.indexOf(d.ref);if(at<0)return;if(d.after&&d.ref!=='')at++;ids.splice(at,0,it.id);ids.forEach((id,i)=>{const v=colM()[id];if(v.o!==i){v.o=i;colTouch(id)}});save();list();return}
@@ -3714,7 +3714,8 @@ function ctBind(){const root=app.querySelector('.ccroot.ctm');if(app._tmOff){app
    if(el.closest('.cch')&&ds.length){const r=ds[0].getBoundingClientRect();return{d:{k:'col',cat,ref:ds[0].dataset.cid,after:false},css:`top:${r.top}px;left:${r.left-5}px;width:4px;height:${r.height}px`}}
    if(ds.length){const r=ds[ds.length-1].getBoundingClientRect();return{d:{k:'col',cat,ref:ds[ds.length-1].dataset.cid,after:true},css:`top:${r.top}px;left:${r.right+1}px;width:4px;height:${r.height}px`}}
    const r=(h||sec).getBoundingClientRect();return{d:{k:'col',cat,ref:null,after:true},css:`top:${r.bottom+3}px;left:${r.left+12}px;width:${r.width-24}px`}},
-  ctApply)}
+  ctDrop)}
+function ctDrop(it,d){try{const q=s=>app.querySelector(s),E=v=>CSS.escape(String(v));if(it.t=='col'){const sec=q(`.ccg[data-cat="${E(d.cat)}"]`),ref=d.ref&&sec&&sec.querySelector(`.skc[data-cid="${E(d.ref)}"]`);if(ref&&ref!=it.el){d.after?ref.after(it.el):ref.before(it.el)}else if(sec){const g=sec.querySelector('.cdk');if(g)g.appendChild(it.el);else{const p=sec.querySelector('.cce');if(p)p.replaceWith(Object.assign(document.createElement('div'),{className:'cdk'}));const g2=sec.querySelector('.cdk');if(g2)g2.appendChild(it.el)}}}else if(it.t=='cat'){const ref=q(`.ccg[data-cat="${E(d.ref)}"]`);if(ref&&ref!=it.el){d.ref===''||!d.after?ref.before(it.el):ref.after(it.el)}}}catch(e){}requestAnimationFrame(()=>setTimeout(()=>ctApply(it,d),0))}
 /* Mes cartes : Trier = ordre personnalisé des cartes d'une même unité, par glisser-déposer */
 function crApply(it,d){const me=ST.cards.find(c=>c.id==it.id),ref=ST.cards.find(c=>c.id==d.ref);if(!me||!ref||(me.f||'')!=(ref.f||''))return;
  if(!mvOk(me))return toast('Cette carte vient de ton professeur : tu ne peux pas la déplacer.');
